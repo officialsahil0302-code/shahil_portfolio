@@ -1,0 +1,93 @@
+{% extends 'main/base.html' %}
+{% block title %}Achievements &amp; Certifications | Shahil B.K.{% endblock %}
+{% block meta_description %}Certifications, academic achievements, and hackathon participation details for Shahil B.K., showcasing hands-on learning and technical credentials.{% endblock %}
+
+{% block content %}
+
+<!-- Page Hero -->
+<section class="page-hero" aria-label="Certifications page header">
+  <div class="page-hero-content reveal">
+    <span class="section-tag">Recognition &amp; Growth</span>
+    <h1>Certifications &amp; <span class="gradient-text">Achievements</span></h1>
+    <p>Learning never stops — here's proof of mine.</p>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section class="section" aria-label="Certifications">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Credentials</span>
+      <h2><i class="fas fa-certificate" style="color:var(--accent)"></i>&nbsp; Certifications &amp; Training</h2>
+      <p>Verified skills and completed professional training programmes.</p>
+    </div>
+
+    <div class="certs-grid">
+      {% for cert in certs %}
+      <div class="cert-card reveal" data-delay="{{ forloop.counter0 }}80">
+        <div class="cert-icon-wrap">
+          <i class="fas fa-award"></i>
+        </div>
+        <div class="cert-info">
+          <h3>{{ cert.name }}</h3>
+          <p class="cert-issuer">
+            <i class="fas fa-building"></i> {{ cert.issuer }}
+          </p>
+          <div class="cert-meta">
+            <span><i class="fas fa-calendar-alt"></i> {{ cert.year }}</span>
+            {% if cert.mode %}<span><i class="fas fa-globe"></i> {{ cert.mode }}</span>{% endif %}
+          </div>
+          {% if cert.url %}
+          <a href="{{ cert.url }}" target="_blank" rel="noopener" class="cert-link">
+            View Certificate <i class="fas fa-external-link-alt"></i>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <p class="empty-msg">Certifications coming soon…</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section class="section section-dark" aria-label="Achievements">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Activities</span>
+      <h2><i class="fas fa-trophy" style="color:var(--cyan)"></i>&nbsp; Activities &amp; <span class="gradient-text">Achievements</span></h2>
+      <p>Leadership, events, and initiatives beyond academics.</p>
+    </div>
+
+    <div class="achievements-grid">
+      {% for ach in achievements %}
+      <div class="achievement-card reveal" data-delay="{{ forloop.counter0 }}100">
+        <div class="ach-icon">
+          <i class="fas {{ ach.icon|default:'fa-star' }}"></i>
+        </div>
+        <div class="ach-content">
+          <h3>{{ ach.title }}</h3>
+          <p>{{ ach.description }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <p class="empty-msg">Achievements coming soon…</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner" aria-label="Call to action">
+  <div class="cta-container reveal">
+    <span class="section-tag">What's Next</span>
+    <h2>Always <span class="gradient-text">Learning &amp; Growing</span></h2>
+    <p>Pursuing more certifications in cybersecurity and advanced Django development.</p>
+    <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+      <i class="fas fa-paper-plane"></i> Let's Connect
+    </a>
+  </div>
+</section>
+
+{% endblock %}

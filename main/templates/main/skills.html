@@ -1,0 +1,197 @@
+{% extends 'main/base.html' %}
+{% block title %}Technical Skills | Shahil B.K.{% endblock %}
+{% block meta_description %}Explore the technical skill matrix of Shahil B.K. across Python, Django, Java, C/C++, databases, REST APIs, network protocols, and ethical hacking competencies.{% endblock %}
+
+{% block content %}
+
+<!-- Page Hero -->
+<section class="page-hero" aria-label="Skills page header">
+  <div class="page-hero-content reveal">
+    <span class="section-tag"><i class="fas fa-microchip"></i> Technical Proficiency</span>
+    <h1>Skills &amp; <span class="gradient-text">Competencies</span></h1>
+    <p>Organized breakdown of programming languages, web engineering, databases, tools, and cybersecurity domains.</p>
+  </div>
+</section>
+
+<!-- Skills Summary Counters -->
+<section class="section" style="padding: 2.5rem 2rem 1rem;">
+  <div class="section-container">
+    <div class="skills-overview-strip reveal">
+      <div class="overview-item">
+        <div class="overview-icon"><i class="fas fa-code"></i></div>
+        <div>
+          <span class="overview-num">5</span>
+          <span class="overview-label">Programming Languages</span>
+        </div>
+      </div>
+      <div class="overview-item">
+        <div class="overview-icon"><i class="fas fa-globe"></i></div>
+        <div>
+          <span class="overview-num">5</span>
+          <span class="overview-label">Web Technologies</span>
+        </div>
+      </div>
+      <div class="overview-item">
+        <div class="overview-icon"><i class="fas fa-database"></i></div>
+        <div>
+          <span class="overview-num">2</span>
+          <span class="overview-label">Relational Databases</span>
+        </div>
+      </div>
+      <div class="overview-item">
+        <div class="overview-icon"><i class="fas fa-shield-halved"></i></div>
+        <div>
+          <span class="overview-num">5</span>
+          <span class="overview-label">Cybersecurity Domains</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skill Search Input -->
+<section class="section" style="padding: 0 2rem 2rem;">
+  <div class="section-container">
+    <div class="skill-search-card reveal">
+      <i class="fas fa-search search-icon"></i>
+      <input
+        type="text"
+        id="skill-search"
+        placeholder="Search any skill or tool (e.g., Python, Django, MySQL, Network Security)..."
+        class="skill-search-input"
+        autocomplete="off"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- 5 Structured Skill Categories -->
+<section class="section" style="padding-top: 1rem;" aria-label="Skill categories grid">
+  <div class="section-container">
+    <div class="skills-categorized-grid">
+      {% for cat in skill_categories %}
+      <div class="skill-category-card reveal" data-delay="{{ forloop.counter0 }}80">
+        <!-- Card Header -->
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon-wrap">
+            <i class="fas {{ cat.icon|default:'fa-layer-group' }}"></i>
+          </div>
+          <div>
+            <h3 class="skill-cat-title">{{ cat.name }}</h3>
+            <span class="skill-cat-count">{{ cat.skills.all|length }} Technical Items</span>
+          </div>
+        </div>
+
+        <!-- Skills List -->
+        <div class="skills-badge-list">
+          {% for skill in cat.skills.all %}
+          <div class="skill-item-pill" data-name="{{ skill.name|lower }}">
+            <div class="pill-dot"></div>
+            <span class="pill-name">{{ skill.name }}</span>
+            <i class="fas fa-check pill-check"></i>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Category Description Footer -->
+        <div class="skill-cat-footer">
+          {% if cat.name == "Programming Languages" %}
+          <p><i class="fas fa-circle-info"></i> Object-oriented and structured programming foundations.</p>
+          {% elif cat.name == "Web Development" %}
+          <p><i class="fas fa-circle-info"></i> Full-stack MVT &amp; MVC frameworks, AJAX, responsive UI.</p>
+          {% elif cat.name == "Databases" %}
+          <p><i class="fas fa-circle-info"></i> Relational schema design, ORM queries, and ACID persistence.</p>
+          {% elif cat.name == "Development Tools" %}
+          <p><i class="fas fa-circle-info"></i> Version control, API endpoints, and development workflows.</p>
+          {% elif cat.name == "Cybersecurity Interests" %}
+          <p><i class="fas fa-circle-info"></i> Ethical hacking, vulnerability research, and network defence.</p>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Tech Application Banner -->
+<section class="section section-dark" aria-label="Applied projects bridge">
+  <div class="section-container">
+    <div class="tech-bridge-card reveal">
+      <div class="tech-bridge-left">
+        <span class="section-tag"><i class="fas fa-diagram-project"></i> Applied Knowledge</span>
+        <h2>Explore Skills in <span class="gradient-text">Action</span></h2>
+        <p>
+          Every technical skill listed above has been put into practice through real projects &mdash;
+          from Django-based AI resume screening to IoT speed detection and C++ OOP banking engines.
+        </p>
+        <div style="margin-top:1.5rem;">
+          <a href="{% url 'projects' %}" class="btn btn-primary">
+            <i class="fas fa-rocket"></i> View Projects by Technology
+          </a>
+        </div>
+      </div>
+      <div class="tech-bridge-right">
+        <div class="bridge-tag-cloud">
+          <span>#Python</span>
+          <span>#Django</span>
+          <span>#Cybersecurity</span>
+          <span>#MySQL</span>
+          <span>#REST_API</span>
+          <span>#EthicalHacking</span>
+          <span>#Java</span>
+          <span>#Arduino</span>
+          <span>#Cpp</span>
+          <span>#AJAX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner" aria-label="Skills call to action">
+  <div class="cta-container reveal">
+    <span class="section-tag">Continuous Growth</span>
+    <h2>Ready to Learn &amp; <span class="gradient-text">Contribute</span></h2>
+    <p>
+      Eager to expand my technical stack in a fast-paced internship environment.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="{% url 'download_cv' %}" class="btn btn-primary btn-lg">
+        <i class="fas fa-download"></i> Download CV
+      </a>
+      <a href="{% url 'contact' %}" class="btn btn-outline btn-lg">
+        <i class="fas fa-paper-plane"></i> Contact Me
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Real-time skill search
+(function() {
+  const searchInput = document.getElementById('skill-search');
+  const skillItems = document.querySelectorAll('.skill-item-pill');
+
+  if (searchInput && skillItems.length) {
+    searchInput.addEventListener('input', function(e) {
+      const val = e.target.value.toLowerCase().trim();
+      skillItems.forEach(item => {
+        const name = item.getAttribute('data-name') || '';
+        if (!val || name.includes(val)) {
+          item.style.opacity = '1';
+          item.style.transform = 'none';
+          item.style.borderColor = val ? 'var(--cyan)' : '';
+        } else {
+          item.style.opacity = '0.25';
+          item.style.borderColor = '';
+        }
+      });
+    });
+  }
+})();
+</script>
+{% endblock %}

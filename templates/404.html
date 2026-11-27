@@ -1,0 +1,50 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}404 - Target Not Found | Shahil B.K.{% endblock %}
+
+{% block content %}
+<section class="error-page-section">
+  <div class="container text-center">
+    <div class="error-visual">
+      <span class="error-code gradient-text">404</span>
+      <div class="error-glitch-badge">
+        <i class="fas fa-triangle-exclamation"></i> ROUTE_NOT_FOUND // ACCESS_POINT_MISSING
+      </div>
+    </div>
+
+    <h1 class="error-title">Target Vector Does Not Exist</h1>
+    <p class="error-description">
+      The requested endpoint or resource could not be located on the server. The URL may have been updated, relocated, or purged from the security perimeter.
+    </p>
+
+    <!-- Terminal diagnostic box -->
+    <div class="error-terminal">
+      <div class="terminal-bar">
+        <span class="t-dot red"></span>
+        <span class="t-dot yellow"></span>
+        <span class="t-dot green"></span>
+        <span class="t-title">status_diagnostic.log</span>
+      </div>
+      <div class="terminal-content">
+        <p><span class="t-prompt">$</span> ping -c 1 {{ request.path }}</p>
+        <p class="t-output-err">[!] HOST UNREACHABLE: Packet dropped at gateway (HTTP 404)</p>
+        <p><span class="t-prompt">$</span> traceroute --destination safe-haven</p>
+        <p class="t-output-ok">[+] Rerouting client session to base coordinates...</p>
+      </div>
+    </div>
+
+    <div class="error-actions">
+      <a href="{% url 'home' %}" class="btn btn-primary">
+        <i class="fas fa-home"></i> Return to Base (Home)
+      </a>
+      <a href="{% url 'projects' %}" class="btn btn-outline">
+        <i class="fas fa-laptop-code"></i> Explore Projects
+      </a>
+      <a href="{% url 'blog_list' %}" class="btn btn-secondary">
+        <i class="fas fa-newspaper"></i> Read Technical Blog
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

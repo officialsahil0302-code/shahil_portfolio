@@ -1,0 +1,233 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}
+{% if selected_category %}{{ selected_category.name }} Articles | Shahil B.K.{% else %}Technical Blog &amp; Security Engineering | Shahil B.K.{% endif %}
+{% endblock %}
+
+{% block meta_description %}Technical blog by Shahil B.K. exploring Python development, Django web architecture, cybersecurity research, networking fundamentals, and hands-on ethical hacking.{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="page-header-glow"></div>
+  <div class="container text-center">
+    <div class="terminal-badge">
+      <i class="fas fa-feather-alt"></i> KNOWLEDGE REPOSITORY &amp; WRITE-UPS
+    </div>
+    <h1 class="page-title">
+      Technical <span class="gradient-text">Blog</span>
+    </h1>
+    <p class="page-subtitle">
+      Documenting practical insights across Python development, Django web security, network protocols, and hands-on cybersecurity research.
+    </p>
+
+    <!-- Search Bar -->
+    <div class="blog-search-wrapper">
+      <form method="GET" action="{% url 'blog_list' %}" class="blog-search-form" role="search">
+        <i class="fas fa-search search-icon"></i>
+        <input 
+          type="text" 
+          name="q" 
+          value="{{ query }}" 
+          placeholder="Search articles by title, keyword, code concept, or tag..." 
+          aria-label="Search articles"
+          class="blog-search-input"
+        >
+        {% if selected_category %}
+          <input type="hidden" name="category" value="{{ selected_category.slug }}">
+        {% endif %}
+        {% if query %}
+          <a href="{% if selected_category %}{% url 'blog_list' %}?category={{ selected_category.slug }}{% else %}{% url 'blog_list' %}{% endif %}" class="search-clear-btn" title="Clear search">
+            <i class="fas fa-times"></i>
+          </a>
+        {% endif %}
+        <button type="submit" class="btn btn-primary btn-sm search-submit-btn">Search</button>
+      </form>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="blog-categories-bar" role="tablist" aria-label="Blog categories">
+      <a href="{% url 'blog_list' %}{% if query %}?q={{ query }}{% endif %}" 
+         class="cat-pill {% if not selected_category %}active{% endif %}">
+        <i class="fas fa-layer-group"></i> All Topics
+      </a>
+      {% for cat in categories %}
+      <a href="{% url 'blog_list' %}?category={{ cat.slug }}{% if query %}&q={{ query }}{% endif %}" 
+         class="cat-pill {% if selected_category.slug == cat.slug %}active{% endif %}">
+        <i class="{{ cat.icon|default:'fas fa-folder' }}"></i> {{ cat.name }}
+        <span class="cat-pill-count">{{ cat.posts.count }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="container blog-container">
+
+  <!-- Active Filter Notification -->
+  {% if query or selected_category %}
+  <div class="blog-filter-status">
+    <div class="filter-status-text">
+      <span>Showing results for:</span>
+      {% if selected_category %}
+        <span class="status-badge"><i class="{{ selected_category.icon }}"></i> {{ selected_category.name }}</span>
+      {% endif %}
+      {% if query %}
+        <span class="status-badge"><i class="fas fa-search"></i> "{{ query }}"</span>
+      {% endif %}
+      <span class="status-count">({{ posts.count }} article{{ posts.count|pluralize }})</span>
+    </div>
+    <a href="{% url 'blog_list' %}" class="btn-clear-all"><i class="fas fa-rotate-left"></i> Reset all filters</a>
+  </div>
+  {% endif %}
+
+  <!-- ═════════════════════════════════════
+       FEATURED POSTS SPOTLIGHT (Default view)
+       ═════════════════════════════════════ -->
+  {% if featured_posts and not query and not selected_category %}
+  <div class="blog-spotlight-section">
+    <div class="section-label">
+      <i class="fas fa-star" style="color:var(--yellow, #F59E0B);"></i> FEATURED SPOTLIGHT
+    </div>
+    <div class="spotlight-grid">
+      {% for feat in featured_posts %}
+      <article class="spotlight-card">
+        <a href="{% url 'blog_detail' feat.slug %}" class="spotlight-thumb-wrap">
+          <img src="{{ feat.get_thumbnail_url }}" alt="{{ feat.title }}" class="spotlight-thumb" loading="lazy">
+          <span class="spotlight-badge"><i class="fas fa-bolt"></i> Featured</span>
+        </a>
+        <div class="spotlight-body">
+          <div class="spotlight-meta">
+            <span class="blog-cat-badge">
+              <i class="{{ feat.category.icon }}"></i> {{ feat.category.name }}
+            </span>
+            <span class="blog-time"><i class="far fa-clock"></i> {{ feat.reading_time }} min read</span>
+            <span class="blog-date"><i class="far fa-calendar-alt"></i> {{ feat.created_date|date:"M d, Y" }}</span>
+          </div>
+          <h2 class="spotlight-title">
+            <a href="{% url 'blog_detail' feat.slug %}">{{ feat.title }}</a>
+          </h2>
+          <p class="spotlight-excerpt">{{ feat.excerpt|truncatewords:28 }}</p>
+          <div class="spotlight-footer">
+            <div class="blog-author-info">
+              <div class="author-avatar"><i class="fas fa-user-shield"></i></div>
+              <span>{{ feat.author.get_full_name|default:feat.author.username|default:"Shahil B.K." }}</span>
+            </div>
+            <a href="{% url 'blog_detail' feat.slug %}" class="btn-read-more">
+              Read Article <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ═════════════════════════════════════
+       ARTICLES GRID
+       ═════════════════════════════════════ -->
+  <div class="blog-articles-section">
+    <div class="articles-header">
+      <h3 class="articles-section-title">
+        {% if selected_category %}
+          <i class="{{ selected_category.icon }}"></i> {{ selected_category.name }}
+        {% elif query %}
+          Search Results
+        {% else %}
+          Latest Publications
+        {% endif %}
+      </h3>
+      <span class="articles-count-badge">{{ posts.count }} Article{{ posts.count|pluralize }}</span>
+    </div>
+
+    {% if posts %}
+    <div class="blog-grid">
+      {% for post in posts %}
+      <article class="blog-card">
+        <a href="{% url 'blog_detail' post.slug %}" class="blog-card-thumb-link">
+          <img src="{{ post.get_thumbnail_url }}" alt="{{ post.title }}" class="blog-card-img" loading="lazy">
+          <span class="blog-card-cat">
+            <i class="{{ post.category.icon }}"></i> {{ post.category.name }}
+          </span>
+          {% if post.is_featured %}
+          <span class="blog-featured-indicator" title="Featured Article"><i class="fas fa-star"></i></span>
+          {% endif %}
+        </a>
+
+        <div class="blog-card-content">
+          <div class="blog-card-meta">
+            <span><i class="far fa-calendar-alt"></i> {{ post.created_date|date:"M d, Y" }}</span>
+            <span><i class="far fa-clock"></i> {{ post.reading_time }} min read</span>
+          </div>
+
+          <h3 class="blog-card-title">
+            <a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a>
+          </h3>
+
+          <p class="blog-card-excerpt">
+            {{ post.excerpt|truncatewords:22 }}
+          </p>
+
+          {% if post.get_tag_list %}
+          <div class="blog-tags">
+            {% for tag in post.get_tag_list|slice:":3" %}
+            <span class="blog-tag">#{{ tag }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="blog-card-footer">
+            <div class="blog-card-author">
+              <i class="fas fa-user-circle"></i>
+              <span>{{ post.author.get_full_name|default:post.author.username|default:"Shahil B.K." }}</span>
+            </div>
+            <a href="{% url 'blog_detail' post.slug %}" class="blog-card-link" aria-label="Read {{ post.title }}">
+              Read <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <!-- Empty State -->
+    <div class="empty-blog-state">
+      <div class="empty-icon-wrap">
+        <i class="fas fa-newspaper"></i>
+      </div>
+      <h3>No Articles Found</h3>
+      <p>
+        {% if query %}
+          No matching articles found for "<strong>{{ query }}</strong>". Try searching for different keywords like <em>Django</em>, <em>Security</em>, <em>Python</em>, or <em>Network</em>.
+        {% elif selected_category %}
+          No articles published yet under <strong>{{ selected_category.name }}</strong>. New technical write-ups are being authored.
+        {% else %}
+          No articles are currently published. Check back soon for new research posts.
+        {% endif %}
+      </p>
+      <div class="empty-actions">
+        <a href="{% url 'blog_list' %}" class="btn btn-primary"><i class="fas fa-arrow-left"></i> View All Articles</a>
+        <a href="{% url 'cybersecurity' %}" class="btn btn-outline"><i class="fas fa-shield-alt"></i> Explore Cyber Journey</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Discussion & Feedback Section -->
+  <div class="blog-cta-banner">
+    <div class="cta-banner-content">
+      <div class="cta-icon"><i class="fas fa-comments"></i></div>
+      <div>
+        <h4>Have a question or interested in collaborating?</h4>
+        <p>I actively share research and welcome discussions on web application security, Django development, and ethical hacking.</p>
+      </div>
+    </div>
+    <div class="cta-banner-action">
+      <a href="{% url 'contact' %}" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Get In Touch</a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,197 @@
+{% extends 'main/base.html' %}
+{% block title %}{{ project.title }} | Shahil B.K. Projects{% endblock %}
+{% block meta_description %}{{ project.subtitle|default:project.description|truncatewords:25 }}{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumbs & Header -->
+<section class="page-hero" style="padding: 7.5rem 2rem 3rem;">
+  <div class="page-hero-content reveal">
+    <div class="breadcrumb-nav">
+      <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+      <span class="bc-sep">/</span>
+      <a href="{% url 'projects' %}">Projects</a>
+      <span class="bc-sep">/</span>
+      <span class="bc-current">{{ project.title|truncatechars:35 }}</span>
+    </div>
+
+    <div style="margin-top: 1rem;">
+      <span class="section-tag">
+        <i class="fas fa-folder-open"></i> {{ project.category|default:'Technical Project' }}
+      </span>
+      {% if project.featured %}
+      <span class="featured-badge" style="position:static;display:inline-flex;margin-left:0.5rem;vertical-align:middle;">
+        <i class="fas fa-star"></i> Featured Project
+      </span>
+      {% endif %}
+    </div>
+
+    <h1 style="font-size:clamp(1.8rem, 3.8vw, 2.8rem); margin: 0.8rem 0 0.4rem;">
+      {{ project.title }}
+    </h1>
+    {% if project.subtitle %}
+    <p style="color:var(--cyan); font-weight:600; font-size:1.05rem;">{{ project.subtitle }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Project Detail Body -->
+<section class="section" style="padding-top: 2rem;">
+  <div class="section-container">
+    <div class="project-detail-layout">
+
+      <!-- Left / Top: Mockup Screenshot -->
+      <div class="project-screenshot-card reveal">
+        <div class="screenshot-window-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="window-title">{{ project.title }}</span>
+        </div>
+        <div class="screenshot-wrapper">
+          <img src="{{ project.get_image_url }}" alt="{{ project.title }} screenshot" class="project-detail-img"/>
+        </div>
+      </div>
+
+      <!-- Content Grid: Overview, Features & Tech -->
+      <div class="project-info-grid">
+
+        <!-- Main Column: Description & Key Features -->
+        <div class="project-main-info reveal">
+          <div class="detail-block">
+            <h2 class="detail-block-title">
+              <i class="fas fa-file-alt"></i> Project Overview
+            </h2>
+            <p class="detail-desc">{{ project.description }}</p>
+          </div>
+
+          {% if project.features_list %}
+          <div class="detail-block" style="margin-top:2rem;">
+            <h2 class="detail-block-title">
+              <i class="fas fa-check-circle"></i> Key Architecture &amp; Features
+            </h2>
+            <ul class="detail-features-list">
+              {% for feat in project.features_list %}
+              <li>
+                <div class="feat-icon"><i class="fas fa-check"></i></div>
+                <div class="feat-text">{{ feat }}</div>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Sidebar: Meta Details, Tech Stack & Action Links -->
+        <div class="project-side-meta reveal" data-delay="100">
+          <div class="side-card">
+            <h3 class="side-card-title"><i class="fas fa-info-circle"></i> Project Details</h3>
+            
+            <div class="meta-row">
+              <span class="meta-label"><i class="fas fa-tag"></i> Category:</span>
+              <span class="meta-val">{{ project.category }}</span>
+            </div>
+
+            <div class="meta-row">
+              <span class="meta-label"><i class="fas fa-star"></i> Status:</span>
+              <span class="meta-val">
+                {% if project.featured %}Featured Highlight{% else %}Academic Project{% endif %}
+              </span>
+            </div>
+
+            <div class="meta-row-block">
+              <span class="meta-label"><i class="fas fa-tools"></i> Technologies:</span>
+              <div class="tech-tags" style="margin-top:0.5rem;">
+                {% for tech in project.tech_list %}
+                <span class="tech-tag">{{ tech }}</span>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="side-actions" style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.75rem;">
+              {% if project.github_url %}
+              <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-primary btn-full">
+                <i class="fab fa-github"></i> View GitHub Repository
+              </a>
+              {% endif %}
+
+              {% if project.live_url %}
+              <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn btn-secondary btn-full">
+                <i class="fas fa-external-link-alt"></i> Open Live Demo
+              </a>
+              {% endif %}
+
+              <a href="{% url 'projects' %}" class="btn btn-outline btn-full">
+                <i class="fas fa-arrow-left"></i> Back to All Projects
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      <div class="project-pagination-bar reveal">
+        {% if prev_project %}
+        <a href="{% url 'project_detail' prev_project.pk %}" class="pagi-btn pagi-prev">
+          <i class="fas fa-arrow-left"></i>
+          <div>
+            <span class="pagi-label">Previous Project</span>
+            <strong class="pagi-title">{{ prev_project.title|truncatechars:32 }}</strong>
+          </div>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+
+        {% if next_project %}
+        <a href="{% url 'project_detail' next_project.pk %}" class="pagi-btn pagi-next">
+          <div style="text-align:right;">
+            <span class="pagi-label">Next Project</span>
+            <strong class="pagi-title">{{ next_project.title|truncatechars:32 }}</strong>
+          </div>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- Related Projects -->
+      {% if related_projects %}
+      <div class="related-section reveal" style="margin-top:4rem;">
+        <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+          <span class="section-tag">More Work</span>
+          <h2>Related <span class="gradient-text">Projects</span></h2>
+        </div>
+
+        <div class="projects-grid">
+          {% for rel in related_projects %}
+          <div class="project-card">
+            <div class="project-top">
+              <span class="project-cat-badge">{{ rel.category }}</span>
+              <div class="project-links">
+                <a href="{% url 'project_detail' rel.pk %}" title="View Details"><i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+            <h3>{{ rel.title }}</h3>
+            <p class="project-desc">{{ rel.description|truncatewords:20 }}</p>
+            <div class="tech-tags">
+              {% for tech in rel.tech_list|slice:":3" %}
+              <span class="tech-tag">{{ tech }}</span>
+              {% endfor %}
+            </div>
+            <div style="margin-top:auto; padding-top:1rem;">
+              <a href="{% url 'project_detail' rel.pk %}" class="btn btn-outline btn-sm btn-full">
+                Learn More <i class="fas fa-chevron-right"></i>
+              </a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

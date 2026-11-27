@@ -1,0 +1,459 @@
+{% extends 'main/base.html' %}
+{% block title %}Cybersecurity Journey &amp; Ethical Hacking | Shahil B.K.{% endblock %}
+{% block meta_description %}Follow Shahil B.K.'s cybersecurity learning journey, virtual lab write-ups, networking fundamentals, Linux commands, and penetration testing experiments.{% endblock %}
+
+{% block content %}
+
+<!-- ════════════════════════════════════════
+     1. CYBERSECURITY INTRODUCTION (HERO)
+════════════════════════════════════════ -->
+<section class="page-hero cyber-hero" aria-label="Cybersecurity Introduction">
+  <div class="cyber-scanlines" aria-hidden="true"></div>
+  <div class="page-hero-content reveal">
+    <div class="cyber-eyebrow">
+      <span class="cyber-pulse-dot"></span>
+      <span class="mono-code">SECURITY_LAB // ETHICAL_PATH</span>
+      <span class="cyber-badge-sm">Defensive &amp; Offensive Foundations</span>
+    </div>
+
+    <h1 class="cyber-hero-title">
+      Cybersecurity <span class="gradient-text">Journey</span>
+    </h1>
+
+    <p class="cyber-hero-subtitle">
+      A structured technical exploration of network protocols, Linux administration,
+      web application security, penetration testing methodologies, and authorized lab practice.
+    </p>
+
+    <!-- Terminal Prompt Card -->
+    <div class="cyber-terminal-card" aria-hidden="true">
+      <div class="terminal-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">shahil@lab: ~/security-roadmap</span>
+      </div>
+      <div class="terminal-content">
+        <p><span class="term-green">shahil@lab</span>:<span class="term-blue">~</span>$ <span class="term-cmd">whoami &amp;&amp; cat mission.txt</span></p>
+        <p class="term-output">Role: Aspiring Cybersecurity Professional &bull; Python &amp; Django Developer</p>
+        <p class="term-output">Focus: Network Protocols &bull; Linux Internals &bull; OWASP Top 10 &bull; Secure Code Architecture</p>
+        <p class="term-output term-dim">Strict Policy: Authorized Testing Only &bull; 100% Ethical &bull; Sandboxed Virtual Labs</p>
+      </div>
+    </div>
+
+    <!-- Quick Navigation Anchors -->
+    <div class="cyber-nav-anchors">
+      <a href="#roadmap" class="cyber-anchor-pill"><i class="fas fa-route"></i> Roadmap</a>
+      <a href="#fundamentals" class="cyber-anchor-pill"><i class="fas fa-layer-group"></i> Core Topics</a>
+      <a href="#sec-projects" class="cyber-anchor-pill"><i class="fas fa-terminal"></i> Security Projects</a>
+      <a href="#labs" class="cyber-anchor-pill"><i class="fas fa-flask"></i> Lab Practice</a>
+      <a href="#cert-roadmap" class="cyber-anchor-pill"><i class="fas fa-certificate"></i> Certifications</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     ETHICAL TESTING DISCLAIMER BANNER
+════════════════════════════════════════ -->
+<section class="section" style="padding: 1.5rem 2rem 0;">
+  <div class="section-container">
+    <div class="ethical-disclaimer-card reveal">
+      <div class="disclaimer-icon"><i class="fas fa-shield-halved"></i></div>
+      <div class="disclaimer-text">
+        <h4>Ethical &amp; Authorized Testing Commitment</h4>
+        <p>
+          All cybersecurity learning activities, experiments, and scanning tools documented here are conducted
+          strictly inside personal virtual machines, isolated sandboxes, or authorized learning environments
+          (such as TryHackMe). No testing is ever performed against unauthorized third-party systems.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     2. LEARNING ROADMAP
+════════════════════════════════════════ -->
+<section class="section" id="roadmap" aria-label="Cybersecurity Roadmap">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag"><i class="fas fa-route"></i> Strategic Progression</span>
+      <h2>Cybersecurity <span class="gradient-text">Roadmap</span></h2>
+      <p>My continuous pathway from foundational computer networks to hands-on vulnerability assessment.</p>
+    </div>
+
+    <!-- Roadmap Tracker Grid -->
+    <div class="roadmap-track-grid">
+      <div class="roadmap-step-card reveal" data-delay="0">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fas fa-network-wired"></i></div>
+        <h3>Networking</h3>
+        <span class="status-indicator-chip practiced">Practiced</span>
+        <p>TCP/IP, OSI Layers, Wireshark, DNS, Subnetting, Protocol Handshakes</p>
+      </div>
+
+      <div class="roadmap-step-card reveal" data-delay="80">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fab fa-linux"></i></div>
+        <h3>Linux Internals</h3>
+        <span class="status-indicator-chip practiced">Practiced</span>
+        <p>Permissions, Bash scripting, process tree, systemctl, FHS hierarchy</p>
+      </div>
+
+      <div class="roadmap-step-card reveal" data-delay="160">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fas fa-dragon"></i></div>
+        <h3>Kali Linux</h3>
+        <span class="status-indicator-chip learning">Learning</span>
+        <p>VirtualBox sandbox isolation, security tooling categories, terminal setup</p>
+      </div>
+
+      <div class="roadmap-step-card reveal" data-delay="240">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fas fa-code"></i></div>
+        <h3>Web App Security</h3>
+        <span class="status-indicator-chip practiced">Practiced</span>
+        <p>OWASP Top 10, CSRF tokens, XSS defense, SQLi protection, Django security</p>
+      </div>
+
+      <div class="roadmap-step-card reveal" data-delay="320">
+        <div class="step-num">05</div>
+        <div class="step-icon"><i class="fas fa-user-secret"></i></div>
+        <h3>Ethical Hacking</h3>
+        <span class="status-indicator-chip learning">Learning</span>
+        <p>Rules of Engagement, reconnaissance, Nmap port scanning, enumeration</p>
+      </div>
+
+      <div class="roadmap-step-card reveal" data-delay="400">
+        <div class="step-num">06</div>
+        <div class="step-icon"><i class="fas fa-bug"></i></div>
+        <h3>Pen Testing</h3>
+        <span class="status-indicator-chip learning">Learning</span>
+        <p>PTES methodology, threat modeling, authorized PoC validation in labs</p>
+      </div>
+
+      <div class="roadmap-step-card reveal" data-delay="480">
+        <div class="step-num">07</div>
+        <div class="step-icon"><i class="fas fa-clipboard-check"></i></div>
+        <h3>Vuln Assessment</h3>
+        <span class="status-indicator-chip learning">Learning</span>
+        <p>CVE analysis, CVSS v3.1 scoring, remediation guidance for engineering teams</p>
+      </div>
+    </div>
+
+    <!-- Status Legend -->
+    <div class="roadmap-legend-bar reveal" style="margin-top:2rem;">
+      <span class="legend-title"><i class="fas fa-tags"></i> Status Legend:</span>
+      <div class="legend-items">
+        <span class="status-indicator-chip completed"><i class="fas fa-check-double"></i> Completed</span>
+        <span class="status-indicator-chip practiced"><i class="fas fa-check"></i> Practiced</span>
+        <span class="status-indicator-chip learning"><i class="fas fa-spinner fa-spin"></i> Currently Learning</span>
+        <span class="status-indicator-chip planned"><i class="fas fa-clock"></i> Planned</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     3-9. CORE TECHNICAL TOPICS
+════════════════════════════════════════ -->
+<section class="section section-dark" id="fundamentals" aria-label="Core Cybersecurity Fundamentals">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag"><i class="fas fa-book-skull"></i> Technical Depth</span>
+      <h2>Core Knowledge <span class="gradient-text">Domains</span></h2>
+      <p>Key theoretical concepts, practical tools, and security competencies currently under study.</p>
+    </div>
+
+    <div class="cyber-topics-grid">
+      {% for topic in topics %}
+      <div class="cyber-topic-card reveal" data-delay="{{ forloop.counter0 }}80">
+        <div class="topic-card-top">
+          <div class="topic-badge-row">
+            <span class="topic-cat-badge">{{ topic.get_category_display }}</span>
+            <span class="status-indicator-chip {{ topic.status|lower }}">
+              {% if topic.status == 'COMPLETED' %}<i class="fas fa-check-double"></i> Completed
+              {% elif topic.status == 'PRACTICED' %}<i class="fas fa-check"></i> Practiced
+              {% elif topic.status == 'LEARNING' %}<i class="fas fa-spinner fa-spin"></i> Currently Learning
+              {% else %}<i class="fas fa-clock"></i> Planned{% endif %}
+            </span>
+          </div>
+          <h3 class="topic-card-title">{{ topic.title }}</h3>
+          <p class="topic-desc">{{ topic.description }}</p>
+        </div>
+
+        {% if topic.tools_list %}
+        <div class="topic-tools-wrap">
+          <span class="tools-label"><i class="fas fa-toolbox"></i> Tools &amp; Protocols:</span>
+          <div class="tech-tags">
+            {% for tool in topic.tools_list %}
+            <span class="tech-tag">{{ tool }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        {% if topic.concepts_list %}
+        <div class="topic-concepts-wrap">
+          <span class="concepts-label"><i class="fas fa-list-check"></i> Key Concepts Explored:</span>
+          <ul class="cyber-checklist">
+            {% for concept in topic.concepts_list %}
+            <li><i class="fas fa-caret-right"></i> <span>{{ concept }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     10. CYBERSECURITY PROJECTS
+════════════════════════════════════════ -->
+<section class="section" id="sec-projects" aria-label="Cybersecurity Projects">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag"><i class="fas fa-terminal"></i> Security Engineering</span>
+      <h2>Practical Security <span class="gradient-text">Projects</span></h2>
+      <p>
+        Hands-on security tools and Python scripts designed to reinforce practical automation,
+        cryptographic hashing, and defensive log analysis.
+      </p>
+    </div>
+
+    <div class="cyber-projects-grid">
+      {% for sp in projects %}
+      <div class="cyber-project-card reveal" data-delay="{{ forloop.counter0 }}100">
+        <div class="cp-card-header">
+          <div class="cp-type-badge-wrap">
+            <span class="cp-type-pill {% if sp.status == 'IDEA' %}pill-idea{% elif sp.status == 'LEARNING' %}pill-learning{% else %}pill-active{% endif %}">
+              <i class="fas {% if sp.status == 'IDEA' %}fa-lightbulb{% else %}fa-code{% endif %}"></i>
+              {{ sp.get_status_display }}
+            </span>
+          </div>
+          <h3 class="cp-title">{{ sp.title }}</h3>
+          <p class="cp-desc">{{ sp.description }}</p>
+        </div>
+
+        <div class="cp-tech-wrap">
+          <span class="tools-label"><i class="fas fa-laptop-code"></i> Tech Stack:</span>
+          <div class="tech-tags">
+            {% for t in sp.tech_list %}
+            <span class="tech-tag">{{ t }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        {% if sp.features_list %}
+        <div class="cp-features-wrap">
+          <span class="concepts-label"><i class="fas fa-gears"></i> Core Architecture / Blueprint:</span>
+          <ul class="cyber-checklist">
+            {% for f in sp.features_list %}
+            <li><i class="fas fa-check"></i> <span>{{ f }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <div class="cp-card-footer">
+          {% if sp.github_url %}
+          <a href="{{ sp.github_url }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            <i class="fab fa-github"></i> Repository
+          </a>
+          {% endif %}
+          <span class="cp-note">
+            <i class="fas fa-shield-alt"></i> Safe Lab Implementation
+          </span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     11. PRACTICAL LAB EXPERIENCE
+════════════════════════════════════════ -->
+<section class="section section-dark" id="labs" aria-label="Practical Lab Experience">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag"><i class="fas fa-flask"></i> Authorized Training</span>
+      <h2>Practical Lab <span class="gradient-text">Experience</span></h2>
+      <p>
+        Documenting structured practice in authorized virtual environments &mdash;
+        TryHackMe, Hack The Box, local virtual machines, and intentionally vulnerable practice apps.
+      </p>
+    </div>
+
+    <div class="labs-vertical-list">
+      {% for lab in labs %}
+      <div class="lab-card reveal" data-delay="{{ forloop.counter0 }}100">
+        <div class="lab-card-left">
+          <div class="lab-platform-icon">
+            {% if "TryHackMe" in lab.platform %}<i class="fas fa-fire" style="color:#EF4444;"></i>
+            {% elif "Hack The Box" in lab.platform %}<i class="fas fa-cube" style="color:#10B981;"></i>
+            {% elif "Local VM" in lab.platform %}<i class="fas fa-desktop" style="color:#06B6D4;"></i>
+            {% else %}<i class="fas fa-vial" style="color:#8B5CF6;"></i>{% endif %}
+          </div>
+          <span class="lab-platform-name">{{ lab.platform }}</span>
+          <span class="status-indicator-chip {{ lab.status|lower }}">{{ lab.get_status_display }}</span>
+          {% if lab.completion_date %}
+          <span class="lab-date"><i class="fas fa-calendar-alt"></i> {{ lab.completion_date }}</span>
+          {% endif %}
+        </div>
+
+        <div class="lab-card-right">
+          <h3 class="lab-title">{{ lab.lab_name }}</h3>
+          
+          <div class="lab-info-block">
+            <strong><i class="fas fa-bullseye"></i> Learning Objectives:</strong>
+            <p>{{ lab.learning_objectives }}</p>
+          </div>
+
+          {% if lab.tools_list %}
+          <div class="lab-tools-row">
+            <span class="tools-label"><i class="fas fa-tools"></i> Tools Used:</span>
+            <div class="tech-tags">
+              {% for tool in lab.tools_list %}
+              <span class="tech-tag">{{ tool }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          {% if lab.skills_list %}
+          <div class="lab-skills-block">
+            <strong><i class="fas fa-tasks"></i> Skills Practiced:</strong>
+            <ul class="cyber-checklist">
+              {% for skill in lab.skills_list %}
+              <li><i class="fas fa-check"></i> <span>{{ skill }}</span></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          {% if lab.writeup %}
+          <div class="lab-writeup-box">
+            <i class="fas fa-terminal"></i>
+            <div>
+              <strong>Key Takeaways / Write-up Summary:</strong>
+              <p>{{ lab.writeup }}</p>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     12. CERTIFICATIONS & ACHIEVEMENTS ROADMAP
+════════════════════════════════════════ -->
+<section class="section" id="cert-roadmap" aria-label="Certifications & Roadmap">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag"><i class="fas fa-award"></i> Verification &amp; Future Targets</span>
+      <h2>Certifications &amp; <span class="gradient-text">Targets</span></h2>
+      <p>Current completed credentials alongside active cybersecurity target roadmap.</p>
+    </div>
+
+    <div class="cert-dual-grid">
+      <!-- Left: Actual Completed Certifications -->
+      <div class="cert-column reveal-left">
+        <h3 class="cert-col-title"><i class="fas fa-check-circle" style="color:#34D399;"></i> Verified Completed Certifications</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1.5rem;">
+          Verified credentials completed and officially documented.
+        </p>
+
+        <div class="certs-list">
+          {% for cert in certs %}
+          <div class="cert-mini-card">
+            <div class="cert-icon-wrap" style="width:44px;height:44px;font-size:1.2rem;">
+              <i class="fas fa-certificate"></i>
+            </div>
+            <div>
+              <h4 style="font-size:1rem;font-weight:700;">{{ cert.name }}</h4>
+              <p style="color:var(--cyan);font-size:0.82rem;font-weight:600;"><i class="fas fa-building"></i> {{ cert.issuer }} &bull; {{ cert.year }}</p>
+            </div>
+            <span class="status-indicator-chip completed" style="margin-left:auto;"><i class="fas fa-check"></i> Verified</span>
+          </div>
+          {% empty %}
+          <p class="empty-msg">Certifications listed in database.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Right: Target Cybersecurity Roadmap (Clearly distinguished) -->
+      <div class="cert-column reveal-right">
+        <h3 class="cert-col-title"><i class="fas fa-crosshairs" style="color:var(--cyan);"></i> Target Cybersecurity Roadmap</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1.5rem;">
+          Active study goals and target certifications being worked toward.
+        </p>
+
+        <div class="certs-list">
+          <div class="cert-mini-card roadmap-card">
+            <div class="cert-icon-wrap" style="width:44px;height:44px;font-size:1.2rem;background:rgba(6,182,212,0.1);border-color:rgba(6,182,212,0.25);color:var(--cyan);">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+            <div>
+              <h4 style="font-size:1rem;font-weight:700;">CompTIA Security+ (SY0-701)</h4>
+              <p style="color:var(--text-muted);font-size:0.82rem;">Foundational security controls, threats, and architecture</p>
+            </div>
+            <span class="status-indicator-chip learning" style="margin-left:auto;"><i class="fas fa-spinner fa-spin"></i> Roadmap</span>
+          </div>
+
+          <div class="cert-mini-card roadmap-card">
+            <div class="cert-icon-wrap" style="width:44px;height:44px;font-size:1.2rem;background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.25);color:var(--accent);">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <div>
+              <h4 style="font-size:1rem;font-weight:700;">TryHackMe Pre-Security &amp; Web Path</h4>
+              <p style="color:var(--text-muted);font-size:0.82rem;">Practical hands-on rooms for networking and web flaws</p>
+            </div>
+            <span class="status-indicator-chip learning" style="margin-left:auto;"><i class="fas fa-spinner fa-spin"></i> Active</span>
+          </div>
+
+          <div class="cert-mini-card roadmap-card">
+            <div class="cert-icon-wrap" style="width:44px;height:44px;font-size:1.2rem;background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);color:var(--text-muted);">
+              <i class="fas fa-user-shield"></i>
+            </div>
+            <div>
+              <h4 style="font-size:1rem;font-weight:700;">Certified Ethical Hacker (CEH) / eJPT</h4>
+              <p style="color:var(--text-muted);font-size:0.82rem;">Structured penetration testing execution and reporting</p>
+            </div>
+            <span class="status-indicator-chip planned" style="margin-left:auto;"><i class="fas fa-clock"></i> Planned</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════ -->
+<section class="cta-banner" aria-label="Cybersecurity call to action">
+  <div class="cta-container reveal">
+    <span class="section-tag"><i class="fas fa-handshake"></i> Security Opportunities</span>
+    <h2>Seeking a <span class="gradient-text">Cybersecurity Internship</span></h2>
+    <p>
+      Eager to apply Python scripting, web application defensive principles, and authorized
+      vulnerability assessment practice in an entry-level security engineering or SOC role.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+        <i class="fas fa-paper-plane"></i> Discuss Opportunities
+      </a>
+      <a href="{% url 'download_cv' %}" class="btn btn-outline btn-lg">
+        <i class="fas fa-download"></i> Download CV
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

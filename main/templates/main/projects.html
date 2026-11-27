@@ -1,0 +1,286 @@
+{% extends 'main/base.html' %}
+{% block title %}Projects | Shahil B.K.{% endblock %}
+{% block meta_description %}Browse real-world software engineering and web security projects by Shahil B.K., including AI-Based Resume Screening, GUNASO-MP, and Traffic Automation Systems.{% endblock %}
+
+{% block content %}
+
+<!-- Page Hero -->
+<section class="page-hero" aria-label="Projects page header">
+  <div class="page-hero-content reveal">
+    <span class="section-tag"><i class="fas fa-folder-open"></i> Portfolio Showcase</span>
+    <h1>My Technical <span class="gradient-text">Projects</span></h1>
+    <p>Real-world web systems, AI screening tools, IoT prototypes, and academic software engineering.</p>
+  </div>
+</section>
+
+<!-- Filter & Search Controls Bar -->
+<section class="section" style="padding: 2.5rem 2rem 1rem;">
+  <div class="section-container">
+    <div class="project-controls-card reveal">
+
+      <!-- Search Input Form -->
+      <form method="GET" action="{% url 'projects' %}" class="project-search-form" id="search-form">
+        <div class="search-input-wrap">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            name="q"
+            id="project-search-input"
+            class="search-input"
+            placeholder="Search projects by title, technology, or keywords..."
+            value="{{ query }}"
+            autocomplete="off"
+          />
+          {% if query %}
+          <a href="{% url 'projects' %}" class="search-clear-btn" title="Clear Search">&times;</a>
+          {% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary search-btn">
+          <i class="fas fa-filter"></i> Search
+        </button>
+      </form>
+
+      <!-- Category Filter Pills -->
+      <div class="filter-group">
+        <span class="filter-label"><i class="fas fa-layer-group"></i> Category:</span>
+        <div class="filter-pills" id="category-filter-group">
+          <a href="{% url 'projects' %}{% if query %}?q={{ query }}{% endif %}"
+             class="filter-pill {% if not selected_category or selected_category == 'all' %}active{% endif %}"
+             data-category="all">
+            All ({{ projects|length }})
+          </a>
+          {% for cat in categories %}
+          <a href="{% url 'projects' %}?category={{ cat }}{% if query %}&q={{ query }}{% endif %}"
+             class="filter-pill {% if selected_category == cat %}active{% endif %}"
+             data-category="{{ cat|lower }}">
+            {{ cat }}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Technology Filter Chips -->
+      <div class="filter-group tech-filter-group">
+        <span class="filter-label"><i class="fas fa-code"></i> Tech:</span>
+        <div class="filter-chips" id="tech-filter-group">
+          {% for tech in popular_techs %}
+          <a href="{% url 'projects' %}?tech={{ tech }}{% if query %}&q={{ query }}{% endif %}{% if selected_category %}&category={{ selected_category }}{% endif %}"
+             class="tech-chip {% if selected_tech == tech %}active{% endif %}"
+             data-tech="{{ tech|lower }}">
+            {{ tech }}
+          </a>
+          {% endfor %}
+          {% if selected_tech or selected_category or query %}
+          <a href="{% url 'projects' %}" class="tech-chip reset-chip" title="Reset all filters">
+            <i class="fas fa-times"></i> Reset
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FEATURED SPOTLIGHT (When no filters active)
+════════════════════════════════════════ -->
+{% if not query and not selected_category and not selected_tech and featured_projects %}
+<section class="section" style="padding: 2rem 2rem 3rem;" aria-label="Featured Projects Spotlight">
+  <div class="section-container">
+    <div class="section-header reveal" style="text-align:left; margin-bottom:2.5rem;">
+      <span class="section-tag"><i class="fas fa-star"></i> Featured Work</span>
+      <h2>Spotlight <span class="gradient-text">Projects</span></h2>
+      <p>Key highlights demonstrating full-stack engineering, AI/NLP integration, and IoT prototypes.</p>
+    </div>
+
+    <div class="featured-spotlight-grid">
+      {% for proj in featured_projects %}
+      <div class="spotlight-card reveal" data-delay="{{ forloop.counter0 }}100">
+        <div class="spotlight-thumb">
+          <img src="{{ proj.get_image_url }}" alt="{{ proj.title }} preview" class="spotlight-img"/>
+          <span class="spotlight-badge"><i class="fas fa-star"></i> Featured</span>
+        </div>
+        <div class="spotlight-body">
+          <div class="spotlight-meta">
+            <span class="project-cat-badge">{{ proj.category }}</span>
+          </div>
+          <h3 class="spotlight-title">{{ proj.title }}</h3>
+          {% if proj.subtitle %}<p class="project-subtitle">{{ proj.subtitle }}</p>{% endif %}
+          <p class="spotlight-desc">{{ proj.description|truncatewords:24 }}</p>
+
+          <div class="tech-tags" style="margin-bottom:1rem;">
+            {% for tech in proj.tech_list|slice:":4" %}
+            <span class="tech-tag">{{ tech }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="spotlight-actions">
+            <a href="{% url 'project_detail' proj.pk %}" class="btn btn-primary btn-sm">
+              <i class="fas fa-eye"></i> View Project
+            </a>
+            {% if proj.github_url %}
+            <a href="{{ proj.github_url }}" target="_blank" rel="noopener" class="social-icon" title="GitHub Repository">
+              <i class="fab fa-github"></i>
+            </a>
+            {% endif %}
+            {% if proj.live_url %}
+            <a href="{{ proj.live_url }}" target="_blank" rel="noopener" class="social-icon" title="Live Demo">
+              <i class="fas fa-external-link-alt"></i>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ════════════════════════════════════════
+     ALL PROJECTS CATALOG
+════════════════════════════════════════ -->
+<section class="section" id="all-projects" aria-label="All projects listing" style="padding-top:1rem;">
+  <div class="section-container">
+    <div class="section-header reveal" style="text-align:left; margin-bottom:2rem;">
+      <span class="section-tag"><i class="fas fa-diagram-project"></i> Project Catalog</span>
+      <h2>
+        {% if query %}Results for "<span class="cyan">{{ query }}</span>"{% elif selected_category %}{{ selected_category }}{% else %}All <span class="gradient-text">Projects</span>{% endif %}
+      </h2>
+      <p>Click on any project card to review complete architectural details, key features, and source code.</p>
+    </div>
+
+    <div class="projects-grid projects-grid-full" id="projects-container">
+      {% for project in projects %}
+      <div class="project-card reveal"
+           data-title="{{ project.title|lower }}"
+           data-tech="{{ project.tech_stack|lower }}"
+           data-category="{{ project.category|lower }}"
+           data-delay="{{ forloop.counter0 }}60">
+
+        <!-- Card Top Image / Thumbnail -->
+        <a href="{% url 'project_detail' project.pk %}" class="project-card-thumb" aria-label="View {{ project.title }} details">
+          <img src="{{ project.get_image_url }}" alt="{{ project.title }}" class="project-thumb-img"/>
+          <span class="project-cat-overlay">{{ project.category }}</span>
+        </a>
+
+        <!-- Card Header Info -->
+        <div class="project-card-header">
+          <div class="project-header-left">
+            {% if project.featured %}
+            <span class="featured-badge" style="position:static; display:inline-flex; margin-bottom:0.4rem;">
+              <i class="fas fa-star"></i> Featured
+            </span>
+            {% endif %}
+            <h3 class="project-card-title">
+              <a href="{% url 'project_detail' project.pk %}">{{ project.title }}</a>
+            </h3>
+            {% if project.subtitle %}
+            <p class="project-subtitle">{{ project.subtitle }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Description -->
+        <p class="project-desc">{{ project.description|truncatewords:26 }}</p>
+
+        <!-- Key Features Bullet Summary -->
+        {% if project.features_list %}
+        <div class="project-features-preview">
+          <span class="feat-preview-label"><i class="fas fa-check-circle"></i> Key Highlights:</span>
+          <ul class="feat-preview-list">
+            {% for feat in project.features_list|slice:":2" %}
+            <li><i class="fas fa-caret-right"></i> {{ feat|truncatewords:9 }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <!-- Technologies Used -->
+        <div class="tech-tags">
+          {% for tech in project.tech_list %}
+          <span class="tech-tag">{{ tech }}</span>
+          {% endfor %}
+        </div>
+
+        <!-- Card Actions -->
+        <div class="project-card-footer">
+          <a href="{% url 'project_detail' project.pk %}" class="btn btn-outline btn-sm">
+            <i class="fas fa-circle-info"></i> Project Details
+          </a>
+          <div class="footer-icons">
+            {% if project.github_url %}
+            <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="social-icon" title="GitHub Repo">
+              <i class="fab fa-github"></i>
+            </a>
+            {% endif %}
+            {% if project.live_url %}
+            <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="social-icon" title="Live Demo">
+              <i class="fas fa-external-link-alt"></i>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+      {% empty %}
+      <div class="empty-state">
+        <i class="fas fa-search fa-3x" style="color:var(--border);"></i>
+        <h3>No projects found matching your criteria.</h3>
+        <p style="margin-top:0.5rem; color:var(--text-muted);">Try searching with different keywords or clear current filters.</p>
+        <div style="margin-top:1.5rem;">
+          <a href="{% url 'projects' %}" class="btn btn-primary"><i class="fas fa-rotate-left"></i> View All Projects</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner" aria-label="Contact call to action">
+  <div class="cta-container reveal">
+    <span class="section-tag">Let's Collaborate</span>
+    <h2>Have a <span class="gradient-text">Project in Mind?</span></h2>
+    <p>I'm open to contributing my Python, Django, and security skills to interesting projects and internship roles.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+        <i class="fas fa-paper-plane"></i> Get in Touch
+      </a>
+      <a href="{% url 'download_cv' %}" class="btn btn-outline btn-lg">
+        <i class="fas fa-download"></i> Download CV
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Client-side quick filter on keyup
+(function() {
+  const searchInput = document.getElementById('project-search-input');
+  const projectCards = document.querySelectorAll('#projects-container .project-card');
+
+  if (searchInput && projectCards.length) {
+    searchInput.addEventListener('input', function(e) {
+      const val = e.target.value.toLowerCase().trim();
+      if (!val) {
+        projectCards.forEach(card => card.style.display = '');
+        return;
+      }
+      projectCards.forEach(card => {
+        const title = card.getAttribute('data-title') || '';
+        const tech = card.getAttribute('data-tech') || '';
+        const cat = card.getAttribute('data-category') || '';
+        const matches = title.includes(val) || tech.includes(val) || cat.includes(val);
+        card.style.display = matches ? '' : 'none';
+      });
+    });
+  }
+})();
+</script>
+{% endblock %}

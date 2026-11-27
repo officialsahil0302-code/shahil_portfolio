@@ -1,0 +1,230 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}
+{% if query %}Search Results for "{{ query }}" | Shahil B.K.{% else %}Website Search | Shahil B.K.{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="page-header-glow"></div>
+  <div class="container text-center">
+    <div class="terminal-badge">
+      <i class="fas fa-search"></i> PORTFOLIO RECON &amp; QUERY ENGINE
+    </div>
+    <h1 class="page-title">
+      Website <span class="gradient-text">Search</span>
+    </h1>
+    <p class="page-subtitle">
+      Query through projects, technical blog posts, cybersecurity labs, skills, and certifications across the entire portfolio.
+    </p>
+
+    <!-- Search Form -->
+    <div class="blog-search-wrapper" style="max-width: 680px;">
+      <form method="GET" action="{% url 'global_search' %}" class="blog-search-form" role="search">
+        <i class="fas fa-search search-icon"></i>
+        <input 
+          type="text" 
+          name="q" 
+          value="{{ query }}" 
+          placeholder="Search by keywords (e.g. Django, Python, Security, Wireshark, Resume)..." 
+          aria-label="Search portfolio"
+          class="blog-search-input"
+          autofocus
+        >
+        {% if query %}
+          <a href="{% url 'global_search' %}" class="search-clear-btn" title="Clear query">
+            <i class="fas fa-times"></i>
+          </a>
+        {% endif %}
+        <button type="submit" class="btn btn-primary btn-sm search-submit-btn">Search</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="container" style="padding-bottom: 4rem;">
+
+  {% if query %}
+  <div class="search-summary-bar">
+    <div class="summary-left">
+      <span>Query: <strong>"{{ query }}"</strong></span>
+      <span class="status-badge" style="margin-left: 0.5rem;">
+        {{ total_matches }} match{{ total_matches|pluralize:"es" }} found
+      </span>
+    </div>
+    <div class="summary-links">
+      {% if results.projects %}
+        <a href="#projects-section" class="quick-pill"><i class="fas fa-laptop-code"></i> Projects ({{ results.projects|length }})</a>
+      {% endif %}
+      {% if results.blog_posts %}
+        <a href="#blog-section" class="quick-pill"><i class="fas fa-newspaper"></i> Articles ({{ results.blog_posts|length }})</a>
+      {% endif %}
+      {% if results.skills %}
+        <a href="#skills-section" class="quick-pill"><i class="fas fa-code"></i> Skills ({{ results.skills|length }})</a>
+      {% endif %}
+      {% if results.security_topics %}
+        <a href="#cyber-section" class="quick-pill"><i class="fas fa-shield-halved"></i> Security ({{ results.security_topics|length }})</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if total_matches == 0 %}
+  <!-- Empty State -->
+  <div class="empty-blog-state">
+    <div class="empty-icon-wrap">
+      <i class="fas fa-search-minus"></i>
+    </div>
+    <h3>No Matches Found</h3>
+    <p>
+      No records matched your search query "<strong>{{ query }}</strong>". Try searching for common technical areas such as 
+      <a href="{% url 'global_search' %}?q=Django" style="color:var(--cyan);">Django</a>, 
+      <a href="{% url 'global_search' %}?q=Python" style="color:var(--cyan);">Python</a>, 
+      <a href="{% url 'global_search' %}?q=Security" style="color:var(--cyan);">Security</a>, 
+      <a href="{% url 'global_search' %}?q=Linux" style="color:var(--cyan);">Linux</a>, or 
+      <a href="{% url 'global_search' %}?q=Networking" style="color:var(--cyan);">Networking</a>.
+    </p>
+    <div class="empty-actions">
+      <a href="{% url 'projects' %}" class="btn btn-primary"><i class="fas fa-laptop-code"></i> View Projects</a>
+      <a href="{% url 'blog_list' %}" class="btn btn-outline"><i class="fas fa-newspaper"></i> View Blog</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- 1. Projects Section -->
+  {% if results.projects %}
+  <div class="search-category-block" id="projects-section">
+    <div class="search-cat-header">
+      <h3><i class="fas fa-laptop-code" style="color:var(--accent);"></i> Projects ({{ results.projects|length }})</h3>
+      <a href="{% url 'projects' %}" class="view-all-link">Browse all projects <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="search-results-grid">
+      {% for proj in results.projects %}
+      <div class="search-result-card">
+        <div class="res-card-top">
+          <span class="badge-mini"><i class="fas fa-tag"></i> {{ proj.category|default:"Software Engineering" }}</span>
+          {% if proj.featured %}<span class="badge-mini star"><i class="fas fa-star"></i> Featured</span>{% endif %}
+        </div>
+        <h4><a href="{% url 'project_detail' proj.pk %}">{{ proj.title }}</a></h4>
+        <p class="res-card-desc">{{ proj.description|truncatewords:20 }}</p>
+        <div class="res-card-tech">
+          <i class="fas fa-microchip"></i> {{ proj.tech_stack }}
+        </div>
+        <div class="res-card-footer">
+          <a href="{% url 'project_detail' proj.pk %}" class="btn-read-more">View Project Details <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- 2. Blog Posts Section -->
+  {% if results.blog_posts %}
+  <div class="search-category-block" id="blog-section">
+    <div class="search-cat-header">
+      <h3><i class="fas fa-newspaper" style="color:var(--cyan);"></i> Technical Articles ({{ results.blog_posts|length }})</h3>
+      <a href="{% url 'blog_list' %}" class="view-all-link">Browse all articles <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="search-results-grid">
+      {% for post in results.blog_posts %}
+      <div class="search-result-card">
+        <div class="res-card-top">
+          <span class="badge-mini"><i class="{{ post.category.icon }}"></i> {{ post.category.name }}</span>
+          <span class="meta-item"><i class="far fa-clock"></i> {{ post.reading_time }} min read</span>
+        </div>
+        <h4><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h4>
+        <p class="res-card-desc">{{ post.summary|truncatewords:22 }}</p>
+        <div class="res-card-footer">
+          <span class="meta-item"><i class="far fa-calendar-alt"></i> {{ post.created_date|date:"M d, Y" }}</span>
+          <a href="{% url 'blog_detail' post.slug %}" class="btn-read-more">Read Article <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- 3. Skills Section -->
+  {% if results.skills %}
+  <div class="search-category-block" id="skills-section">
+    <div class="search-cat-header">
+      <h3><i class="fas fa-code" style="color:#10B981;"></i> Technical Skills ({{ results.skills|length }})</h3>
+      <a href="{% url 'skills' %}" class="view-all-link">Browse skill breakdown <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="search-skills-wrap">
+      {% for skill in results.skills %}
+      <div class="search-skill-pill">
+        <i class="{{ skill.icon|default:'fas fa-check-circle' }}"></i>
+        <div class="skill-pill-content">
+          <strong>{{ skill.name }}</strong>
+          <span>{{ skill.category.name }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- 4. Security Topics Section -->
+  {% if results.security_topics %}
+  <div class="search-category-block" id="cyber-section">
+    <div class="search-cat-header">
+      <h3><i class="fas fa-shield-halved" style="color:var(--cyan);"></i> Cybersecurity Journey &amp; Labs ({{ results.security_topics|length }})</h3>
+      <a href="{% url 'cybersecurity' %}" class="view-all-link">Explore full security roadmap <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="search-results-grid">
+      {% for topic in results.security_topics %}
+      <div class="search-result-card">
+        <div class="res-card-top">
+          <span class="badge-mini"><i class="fas fa-shield-alt"></i> {{ topic.get_category_display }}</span>
+          <span class="badge-mini" style="background:rgba(6,182,212,0.15);color:var(--cyan);">{{ topic.get_status_display }}</span>
+        </div>
+        <h4>{{ topic.title }}</h4>
+        <p class="res-card-desc">{{ topic.description|truncatewords:20 }}</p>
+        {% if topic.tools_techniques %}
+        <div class="res-card-tech"><i class="fas fa-wrench"></i> {{ topic.tools_techniques }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- 5. Certificates & Experience -->
+  {% if results.certificates or results.experiences %}
+  <div class="search-category-block">
+    <div class="search-cat-header">
+      <h3><i class="fas fa-award" style="color:#F59E0B;"></i> Experience &amp; Achievements</h3>
+    </div>
+    <div class="search-results-grid">
+      {% for exp in results.experiences %}
+      <div class="search-result-card">
+        <div class="res-card-top">
+          <span class="badge-mini"><i class="fas fa-briefcase"></i> Experience</span>
+          <span class="meta-item">{{ exp.duration }}</span>
+        </div>
+        <h4>{{ exp.title }}</h4>
+        <p style="color:var(--cyan);font-weight:600;font-size:0.85rem;margin-bottom:0.4rem;">{{ exp.organization }}</p>
+        <p class="res-card-desc">{{ exp.responsibilities|truncatewords:20 }}</p>
+      </div>
+      {% endfor %}
+
+      {% for cert in results.certificates %}
+      <div class="search-result-card">
+        <div class="res-card-top">
+          <span class="badge-mini"><i class="fas fa-certificate"></i> Certificate</span>
+          <span class="meta-item">{{ cert.year }}</span>
+        </div>
+        <h4>{{ cert.name }}</h4>
+        <p style="color:var(--text-muted);font-size:0.85rem;">Issuer: {{ cert.issuer }} &bull; {{ cert.mode }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% endif %}
+
+</div>
+{% endblock %}

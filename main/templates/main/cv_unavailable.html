@@ -1,0 +1,21 @@
+{% extends 'main/base.html' %}
+{% block title %}CV Unavailable | Shahil B.K.{% endblock %}
+{% block content %}
+<section class="page-hero" style="min-height:70vh;display:flex;align-items:center;">
+  <div class="page-hero-content reveal" style="margin:auto;">
+    <span class="section-tag"><i class="fas fa-file-pdf"></i> CV Download</span>
+    <h1>Resume <span class="gradient-text">Coming Soon</span></h1>
+    <p style="margin-top:1rem;">
+      The CV file hasn't been uploaded yet.<br>
+      To add your resume, place your PDF at:<br>
+      <code style="color:var(--cyan);font-family:var(--font-mono);font-size:0.9rem;display:block;margin-top:0.75rem;padding:0.75rem 1.25rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;">
+        media/cv/shahil_cv.pdf
+      </code>
+    </p>
+    <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="{% url 'home' %}" class="btn btn-primary"><i class="fas fa-home"></i> Back Home</a>
+      <a href="{% url 'contact' %}" class="btn btn-outline"><i class="fas fa-envelope"></i> Contact Me</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

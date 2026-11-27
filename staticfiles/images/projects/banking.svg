@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E0E1A"/>
+      <stop offset="100%" stop-color="#141426"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="480" rx="16" fill="url(#bgGrad5)"/>
+  <rect width="800" height="480" rx="16" fill="none" stroke="#06B6D4" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- Window Header -->
+  <rect x="0" y="0" width="800" height="42" rx="16" fill="#18182E"/>
+  <rect x="0" y="24" width="800" height="18" fill="#18182E"/>
+  <circle cx="24" cy="21" r="5.5" fill="#EF4444"/>
+  <circle cx="42" cy="21" r="5.5" fill="#F59E0B"/>
+  <circle cx="60" cy="21" r="5.5" fill="#10B981"/>
+  <text x="400" y="26" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto" font-size="12" font-weight="600" text-anchor="middle">Bank Management System &bull; C &amp; C++ OOP &bull; File Stream Persistence</text>
+
+  <!-- Left: CLI Terminal Window -->
+  <rect x="24" y="60" width="420" height="400" rx="10" fill="#0A0A14" stroke="#8B5CF6" stroke-opacity="0.3"/>
+  <rect x="24" y="60" width="420" height="32" rx="10" fill="#131324"/>
+  <text x="44" y="81" fill="#8B5CF6" font-family="monospace" font-size="11" font-weight="700">Terminal: ./bank_app_cpp</text>
+
+  <text x="44" y="120" fill="#34D399" font-family="monospace" font-size="11">&gt; Initializing Bank System...</text>
+  <text x="44" y="140" fill="#A1A1AA" font-family="monospace" font-size="11">&gt; Loading data from 'accounts.dat'</text>
+  <text x="44" y="160" fill="#06B6D4" font-family="monospace" font-size="11">&gt; Loaded 1,420 accounts successfully</text>
+  
+  <text x="44" y="195" fill="#FBBF24" font-family="monospace" font-size="11">=== MAIN BANKING MENU ===</text>
+  <text x="44" y="220" fill="#FFFFFF" font-family="monospace" font-size="11">1. Create New Account</text>
+  <text x="44" y="245" fill="#FFFFFF" font-family="monospace" font-size="11">2. Deposit Amount</text>
+  <text x="44" y="270" fill="#FFFFFF" font-family="monospace" font-size="11">3. Withdraw Amount</text>
+  <text x="44" y="295" fill="#FFFFFF" font-family="monospace" font-size="11">4. Balance Enquiry</text>
+  <text x="44" y="320" fill="#FFFFFF" font-family="monospace" font-size="11">5. Account Statement &amp; Audit Log</text>
+  <text x="44" y="345" fill="#FFFFFF" font-family="monospace" font-size="11">6. Exit System</text>
+
+  <text x="44" y="380" fill="#8B5CF6" font-family="monospace" font-size="11">Select Option [1-6]: 4</text>
+  <text x="44" y="405" fill="#34D399" font-family="monospace" font-size="11">&gt; Balance: NPR 125,400.00 [VERIFIED]</text>
+
+  <!-- Right: Object Oriented Architecture Diagram / Card -->
+  <rect x="464" y="60" width="312" height="400" rx="10" fill="#131322" stroke="#06B6D4" stroke-opacity="0.2"/>
+  <text x="484" y="94" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto" font-size="14" font-weight="700">C++ OOP Architecture</text>
+
+  <!-- Class Box 1: Account -->
+  <rect x="484" y="114" width="272" height="110" rx="8" fill="#1B1B30" stroke="#8B5CF6" stroke-opacity="0.25"/>
+  <rect x="484" y="114" width="272" height="26" rx="8" fill="#8B5CF6" fill-opacity="0.2"/>
+  <text x="496" y="132" fill="#C4B5FD" font-family="monospace" font-size="11" font-weight="700">class Account {</text>
+  <text x="496" y="156" fill="#A1A1AA" font-family="monospace" font-size="10.5">- accountNumber: long</text>
+  <text x="496" y="174" fill="#A1A1AA" font-family="monospace" font-size="10.5">- balance: double</text>
+  <text x="496" y="192" fill="#A1A1AA" font-family="monospace" font-size="10.5">+ deposit(double amt)</text>
+  <text x="496" y="210" fill="#A1A1AA" font-family="monospace" font-size="10.5">+ withdraw(double amt)</text>
+
+  <!-- File persistence box -->
+  <rect x="484" y="240" width="272" height="100" rx="8" fill="#1B1B30" stroke="#06B6D4" stroke-opacity="0.25"/>
+  <rect x="484" y="240" width="272" height="26" rx="8" fill="#06B6D4" fill-opacity="0.2"/>
+  <text x="496" y="258" fill="#67E8F9" font-family="monospace" font-size="11" font-weight="700">File Persistence Layer</text>
+  <text x="496" y="282" fill="#A1A1AA" font-family="monospace" font-size="10.5">&bull; C: fopen(), fread(), fwrite()</text>
+  <text x="496" y="302" fill="#A1A1AA" font-family="monospace" font-size="10.5">&bull; C++: std::fstream (binary/append)</text>
+  <text x="496" y="322" fill="#A1A1AA" font-family="monospace" font-size="10.5">&bull; Record seekg / seekp pointers</text>
+
+  <rect x="484" y="360" width="272" height="70" rx="8" fill="#1B1B30"/>
+  <text x="496" y="384" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">&bull; Features Implemented:</text>
+  <text x="496" y="404" fill="#A1A1AA" font-family="monospace" font-size="10">Encapsulation &bull; Audit Trail &bull; Input Checks</text>
+</svg>

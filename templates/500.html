@@ -1,0 +1,47 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}500 - System Exception | Shahil B.K.{% endblock %}
+
+{% block content %}
+<section class="error-page-section">
+  <div class="container text-center">
+    <div class="error-visual">
+      <span class="error-code" style="color:var(--error, #EF4444);">500</span>
+      <div class="error-glitch-badge" style="border-color:rgba(239,68,68,0.4);color:#FCA5A5;">
+        <i class="fas fa-shield-virus"></i> INTERNAL_SERVER_EXCEPTION // PROCESS_INTERRUPTED
+      </div>
+    </div>
+
+    <h1 class="error-title">Internal System Fault</h1>
+    <p class="error-description">
+      An unexpected internal exception occurred while processing this operation. The incident telemetry has been captured and logged for analysis.
+    </p>
+
+    <!-- Terminal diagnostic box -->
+    <div class="error-terminal">
+      <div class="terminal-bar">
+        <span class="t-dot red"></span>
+        <span class="t-dot yellow"></span>
+        <span class="t-dot green"></span>
+        <span class="t-title">kernel_exception.log</span>
+      </div>
+      <div class="terminal-content">
+        <p><span class="t-prompt">$</span> systemctl status django-service</p>
+        <p class="t-output-err">[CRITICAL] Unhandled execution state captured at {{ request.path }}</p>
+        <p><span class="t-prompt">$</span> check-mitigation-policy</p>
+        <p class="t-output-ok">[✓] Sandbox intact. No security breach detected. Safe state maintained.</p>
+      </div>
+    </div>
+
+    <div class="error-actions">
+      <a href="{% url 'home' %}" class="btn btn-primary">
+        <i class="fas fa-arrow-left"></i> Return Safely Home
+      </a>
+      <a href="{% url 'contact' %}" class="btn btn-outline">
+        <i class="fas fa-bug"></i> Report System Anomaly
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

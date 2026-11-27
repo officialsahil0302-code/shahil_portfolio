@@ -1,0 +1,280 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} | Shahil B.K. Blog{% endblock %}
+
+{% block meta_description %}{{ post.excerpt|default:post.title }}{% endblock %}
+
+{% block content %}
+<article class="article-page">
+
+  <!-- ═════════════════════════════════════
+       BREADCRUMB & HEADER
+       ═════════════════════════════════════ -->
+  <header class="article-header">
+    <div class="container article-container">
+      
+      <!-- Breadcrumb navigation -->
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a></li>
+          <li><i class="fas fa-chevron-right breadcrumb-separator"></i></li>
+          <li><a href="{% url 'blog_list' %}">Blog</a></li>
+          <li><i class="fas fa-chevron-right breadcrumb-separator"></i></li>
+          <li><a href="{% url 'blog_list' %}?category={{ post.category.slug }}">{{ post.category.name }}</a></li>
+          <li><i class="fas fa-chevron-right breadcrumb-separator"></i></li>
+          <li class="active" aria-current="page">{{ post.title|truncatechars:35 }}</li>
+        </ol>
+      </nav>
+
+      <!-- Category & Badges -->
+      <div class="article-badges">
+        <a href="{% url 'blog_list' %}?category={{ post.category.slug }}" class="blog-cat-badge">
+          <i class="{{ post.category.icon }}"></i> {{ post.category.name }}
+        </a>
+        {% if post.is_featured %}
+        <span class="spotlight-badge"><i class="fas fa-star"></i> Featured Post</span>
+        {% endif %}
+      </div>
+
+      <!-- Article Title -->
+      <h1 class="article-title">{{ post.title }}</h1>
+
+      <!-- Subtitle / Excerpt -->
+      {% if post.excerpt %}
+      <p class="article-lead">{{ post.excerpt }}</p>
+      {% endif %}
+
+      <!-- Author & Metadata Bar -->
+      <div class="article-meta-bar">
+        <div class="meta-author">
+          <div class="author-avatar"><i class="fas fa-user-shield"></i></div>
+          <div class="author-details">
+            <span class="author-name">{% if post.author %}{{ post.author.get_full_name|default:post.author.username }}{% else %}Shahil B.K.{% endif %}</span>
+            <span class="author-title">BIT Student &bull; Aspiring Cybersecurity Professional</span>
+          </div>
+        </div>
+
+        <div class="meta-stats">
+          <div class="meta-item">
+            <i class="far fa-calendar-alt"></i>
+            <span>{{ post.created_date|date:"F d, Y" }}</span>
+          </div>
+          <div class="meta-item">
+            <i class="far fa-clock"></i>
+            <span>{{ post.reading_time }} min read</span>
+          </div>
+          {% if post.updated_date and post.updated_date.date != post.created_date.date %}
+          <div class="meta-item meta-updated">
+            <i class="fas fa-sync-alt"></i>
+            <span>Updated: {{ post.updated_date|date:"M d, Y" }}</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ═════════════════════════════════════
+       FEATURED THUMBNAIL BANNER
+       ═════════════════════════════════════ -->
+  <div class="container article-container">
+    <div class="article-hero-media">
+      <img src="{{ post.get_thumbnail_url }}" alt="{{ post.title }}" class="article-main-image">
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════
+       ARTICLE BODY & SIDEBAR
+       ═════════════════════════════════════ -->
+  <div class="container article-container">
+    <div class="article-layout">
+      
+      <!-- Main Content -->
+      <main class="article-content-body">
+        
+        <div class="rich-content">
+          {{ post.content|safe }}
+        </div>
+
+        <!-- Tags Bar -->
+        {% if post.get_tag_list %}
+        <div class="article-tags-section">
+          <span class="tags-label"><i class="fas fa-tags"></i> Topics:</span>
+          <div class="tags-container">
+            {% for tag in post.get_tag_list %}
+            <a href="{% url 'blog_list' %}?q={{ tag }}" class="article-tag-item">#{{ tag }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Share & Interaction Bar -->
+        <div class="article-share-bar">
+          <div class="share-label">
+            <i class="fas fa-share-nodes"></i> Share this article:
+          </div>
+          <div class="share-buttons">
+            <a href="https://twitter.com/intent/tweet?text={{ post.title|urlencode }}&url={{ request.build_absolute_uri|urlencode }}" 
+               target="_blank" rel="noopener" class="share-btn twitter" aria-label="Share on X">
+              <i class="fab fa-x-twitter"></i>
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri|urlencode }}" 
+               target="_blank" rel="noopener" class="share-btn linkedin" aria-label="Share on LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <button class="share-btn copy-link-btn" id="copyLinkBtn" title="Copy article link" aria-label="Copy link">
+              <i class="fas fa-link"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Author Bio Box -->
+        <div class="article-author-card">
+          <div class="author-card-avatar">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div class="author-card-info">
+            <div class="author-card-header">
+              <h3>Shahil B.K.</h3>
+              <span class="author-badge">Author</span>
+            </div>
+            <p>
+              Bachelor of Information Technology (BIT) 7th semester student at Himalayan WhiteHouse International College.
+              Passionate about Python development, secure web architectures, ethical hacking, and vulnerability assessments.
+            </p>
+            <div class="author-card-links">
+              <a href="https://www.linkedin.com/in/shahil-b-k-21aa09401/" target="_blank" rel="noopener">
+                <i class="fab fa-linkedin"></i> LinkedIn
+              </a>
+              <a href="https://github.com/officialsahil0302-code" target="_blank" rel="noopener">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="{% url 'contact' %}">
+                <i class="fas fa-envelope"></i> Contact
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prev / Next Post Navigation -->
+        <nav class="article-pagination" aria-label="Article pagination">
+          {% if prev_post %}
+          <a href="{% url 'blog_detail' prev_post.slug %}" class="post-nav-card prev-post">
+            <span class="nav-direction"><i class="fas fa-arrow-left"></i> Previous Article</span>
+            <span class="nav-title">{{ prev_post.title }}</span>
+          </a>
+          {% else %}
+          <div class="post-nav-card empty-nav"></div>
+          {% endif %}
+
+          {% if next_post %}
+          <a href="{% url 'blog_detail' next_post.slug %}" class="post-nav-card next-post">
+            <span class="nav-direction">Next Article <i class="fas fa-arrow-right"></i></span>
+            <span class="nav-title">{{ next_post.title }}</span>
+          </a>
+          {% else %}
+          <div class="post-nav-card empty-nav"></div>
+          {% endif %}
+        </nav>
+
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="article-sidebar">
+        
+        <!-- Category Navigator -->
+        <div class="sidebar-widget">
+          <h4 class="widget-title"><i class="fas fa-folder-open"></i> Categories</h4>
+          <ul class="sidebar-cat-list">
+            {% for cat in categories %}
+            <li>
+              <a href="{% url 'blog_list' %}?category={{ cat.slug }}" class="{% if cat.slug == post.category.slug %}active{% endif %}">
+                <span><i class="{{ cat.icon }}"></i> {{ cat.name }}</span>
+                <span class="sidebar-count">{{ cat.posts.count }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <!-- Quick Back Button -->
+        <div class="sidebar-widget widget-back">
+          <a href="{% url 'blog_list' %}" class="btn btn-outline btn-block">
+            <i class="fas fa-arrow-left"></i> All Articles
+          </a>
+          <a href="{% url 'cybersecurity' %}" class="btn btn-secondary btn-block" style="margin-top:0.75rem;">
+            <i class="fas fa-shield-halved"></i> Cyber Journey
+          </a>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════
+       RELATED ARTICLES SECTION
+       ═════════════════════════════════════ -->
+  {% if related_posts %}
+  <section class="related-articles-section">
+    <div class="container">
+      <div class="related-section-header">
+        <h3 class="related-title">
+          <i class="fas fa-bookmark" style="color:var(--primary-accent, #8B5CF6);"></i> Related Articles
+        </h3>
+        <p class="related-subtitle">Continue reading research articles in software engineering and security</p>
+      </div>
+
+      <div class="blog-grid related-grid">
+        {% for rel in related_posts %}
+        <article class="blog-card">
+          <a href="{% url 'blog_detail' rel.slug %}" class="blog-card-thumb-link">
+            <img src="{{ rel.get_thumbnail_url }}" alt="{{ rel.title }}" class="blog-card-img" loading="lazy">
+            <span class="blog-card-cat"><i class="{{ rel.category.icon }}"></i> {{ rel.category.name }}</span>
+          </a>
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <span><i class="far fa-calendar-alt"></i> {{ rel.created_date|date:"M d, Y" }}</span>
+              <span><i class="far fa-clock"></i> {{ rel.reading_time }} min read</span>
+            </div>
+            <h4 class="blog-card-title">
+              <a href="{% url 'blog_detail' rel.slug %}">{{ rel.title }}</a>
+            </h4>
+            <p class="blog-card-excerpt">{{ rel.excerpt|truncatewords:18 }}</p>
+            <div class="blog-card-footer">
+              <a href="{% url 'blog_detail' rel.slug %}" class="blog-card-link">
+                Read Article <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+</article>
+
+<!-- Script for copy link -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const copyBtn = document.getElementById('copyLinkBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function() {
+      navigator.clipboard.writeText(window.location.href).then(function() {
+        const originalHtml = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fas fa-check" style="color:#10B981;"></i>';
+        setTimeout(function() {
+          copyBtn.innerHTML = originalHtml;
+        }, 2000);
+      }).catch(function() {
+        prompt('Copy this link:', window.location.href);
+      });
+    });
+  }
+});
+</script>
+{% endblock %}

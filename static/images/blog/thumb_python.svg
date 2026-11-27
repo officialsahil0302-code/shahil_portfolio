@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a14"/>
+      <stop offset="100%" stop-color="#121324"/>
+    </linearGradient>
+    <linearGradient id="pyYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="pyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Terminal window -->
+  <rect x="140" y="60" width="520" height="320" rx="12" fill="#0f111a" stroke="#8B5CF6" stroke-width="1.5" stroke-opacity="0.4"/>
+  <rect x="140" y="60" width="520" height="38" rx="12" fill="#161824"/>
+  <rect x="140" y="86" width="520" height="12" fill="#161824"/>
+  <circle cx="165" cy="79" r="5" fill="#EF4444"/>
+  <circle cx="183" cy="79" r="5" fill="#F59E0B"/>
+  <circle cx="201" cy="79" r="5" fill="#10B981"/>
+  <text x="400" y="84" fill="#A1A1AA" font-family="'Fira Code', monospace" font-size="12" text-anchor="middle">port_scanner.py — Python 3.11</text>
+
+  <text x="170" y="135" fill="#06B6D4" font-family="'Fira Code', monospace" font-size="13">&gt;&gt;&gt; import socket, concurrent.futures</text>
+  <text x="170" y="165" fill="#A1A1AA" font-family="'Fira Code', monospace" font-size="13">&gt;&gt;&gt; def probe_port(host, port):</text>
+  <text x="170" y="195" fill="#8B5CF6" font-family="'Fira Code', monospace" font-size="13">...     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)</text>
+  <text x="170" y="225" fill="#8B5CF6" font-family="'Fira Code', monospace" font-size="13">...     return s.connect_ex((host, port)) == 0</text>
+  <text x="170" y="260" fill="#10B981" font-family="'Fira Code', monospace" font-size="13">[+] Discovered open port: 80 (HTTP)</text>
+  <text x="170" y="285" fill="#10B981" font-family="'Fira Code', monospace" font-size="13">[+] Discovered open port: 443 (HTTPS)</text>
+  <text x="170" y="310" fill="#10B981" font-family="'Fira Code', monospace" font-size="13">[+] Discovered open port: 8000 (Django Dev)</text>
+
+  <!-- Tag pill -->
+  <rect x="290" y="340" width="220" height="28" rx="14" fill="#1e1b4b" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="400" y="358" fill="#C4B5FD" font-family="'Inter', sans-serif" font-size="11" font-weight="700" text-anchor="middle">PYTHON &amp; AUTOMATION TOOLING</text>
+</svg>

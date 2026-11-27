@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E0E1A"/>
+      <stop offset="100%" stop-color="#141426"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" rx="16" fill="url(#bgGradD)"/>
+  <rect width="800" height="480" rx="16" fill="none" stroke="#8B5CF6" stroke-width="1.5" stroke-opacity="0.3"/>
+  <circle cx="400" cy="210" r="70" fill="#8B5CF6" fill-opacity="0.1"/>
+  <path d="M 370 190 L 340 210 L 370 230" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 430 190 L 460 210 L 430 230" fill="none" stroke="#06B6D4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="410" y1="180" x2="390" y2="240" stroke="#A1A1AA" stroke-width="3" stroke-linecap="round"/>
+  <text x="400" y="320" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto" font-size="20" font-weight="700" text-anchor="middle">Technical Project</text>
+  <text x="400" y="348" fill="#A1A1AA" font-family="monospace" font-size="13" text-anchor="middle">Shahil B.K. &bull; Portfolio Showcase</text>
+</svg>

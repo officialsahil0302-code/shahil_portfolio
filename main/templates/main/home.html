@@ -1,0 +1,395 @@
+{% extends 'main/base.html' %}
+{% block title %}Shahil B.K. | Aspiring Cybersecurity Professional &amp; Python Developer{% endblock %}
+{% block meta_description %}Official portfolio of Shahil B.K. — Aspiring Cybersecurity Professional and Python/Django Developer. Explore featured web applications, AI screening tools, and security research.{% endblock %}
+
+{% block content %}
+
+<!-- ════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════ -->
+<section class="hero" id="hero" aria-label="Hero introduction">
+  <!-- Animated background blobs -->
+  <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-3" aria-hidden="true"></div>
+
+  <div class="hero-container">
+    <!-- ── Left: Content ── -->
+    <div class="hero-text">
+
+      <div class="hero-eyebrow">
+        <span>Hello, I'm</span>
+      </div>
+
+      <h1 class="hero-name gradient-text">Shahil B.K.</h1>
+
+      <!-- Animated role typewriter -->
+      <div class="hero-typewriter" aria-live="polite">
+        <span class="typewriter-prefix">$ </span>
+        <span id="typewriter"></span><span class="cursor-bar" aria-hidden="true">|</span>
+      </div>
+
+      <!-- Professional title badge -->
+      <div class="hero-title-badge">
+        <i class="fas fa-shield-alt"></i>
+        Aspiring Cybersecurity Professional&nbsp;&nbsp;|&nbsp;&nbsp;
+        <i class="fas fa-code"></i>
+        Python &amp; Django Developer
+      </div>
+
+      <p class="hero-bio">
+        BIT student passionate about <strong>Python development</strong>,
+        <strong>secure web applications</strong>, <strong>cybersecurity</strong>,
+        and ethical hacking. Interested in building practical solutions while
+        continuously improving technical skills.
+      </p>
+
+      <!-- Action buttons -->
+      <div class="hero-actions">
+        <a href="{% url 'download_cv' %}" class="btn btn-primary">
+          <i class="fas fa-download"></i> Download CV
+        </a>
+        <a href="{% url 'projects' %}" class="btn btn-secondary">
+          <i class="fas fa-rocket"></i> Explore Projects
+        </a>
+        <a href="{% url 'contact' %}" class="btn btn-ghost">
+          <i class="fas fa-paper-plane"></i> Contact Me
+        </a>
+      </div>
+
+      <!-- Social links + availability -->
+      <div class="hero-socials-row">
+        <span class="status-badge">
+          <span class="status-dot"></span>
+          Available for Internship
+        </span>
+
+        <div class="hero-social-icons">
+          <a href="https://www.linkedin.com/in/shahil-b-k-21aa09401/" target="_blank" rel="noopener"
+             class="social-icon" aria-label="LinkedIn profile" title="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="https://github.com/officialsahil0302-code" target="_blank" rel="noopener"
+             class="social-icon" aria-label="GitHub profile" title="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="mailto:officialsahil0302@gmail.com"
+             class="social-icon" aria-label="Send email" title="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Right: Visual ── -->
+    <div class="hero-visual">
+
+      <!-- Profile image -->
+      <div class="hero-profile-wrap">
+        {% load static %}
+        {% if profile and profile.profile_image %}
+          <img src="{{ profile.profile_image.url }}"
+               alt="Shahil B.K. — Profile Photo"
+               class="hero-profile-img"/>
+        {% else %}
+          <img src="{% static 'images/profile.svg' %}"
+               alt="Shahil B.K. — Profile Illustration"
+               class="hero-profile-img"/>
+        {% endif %}
+        <!-- Decorative rings -->
+        <div class="profile-ring ring-p1"></div>
+        <div class="profile-ring ring-p2"></div>
+        <!-- Floating cyber badge -->
+        <div class="cyber-float-badge top-right">
+          <i class="fas fa-shield-alt"></i> Cyber
+        </div>
+        <div class="cyber-float-badge bottom-left">
+          <i class="fab fa-python"></i> Dev
+        </div>
+      </div>
+
+      <!-- Mini code card -->
+      <div class="hero-code-card" aria-hidden="true">
+        <div class="code-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="code-filename">profile.py</span>
+        </div>
+        <pre class="code-body"><code><span class="cm"># Developer profile</span>
+<span class="kw">class</span> <span class="cls">Shahil</span><span class="pn">:</span>
+    <span class="pn">name</span>    <span class="pn">=</span> <span class="str">"Shahil B.K."</span>
+    <span class="pn">passion</span> <span class="pn">=</span> <span class="pn">[</span><span class="str">"Django"</span><span class="pn">,</span> <span class="str">"Security"</span><span class="pn">]</span>
+    <span class="pn">status</span>  <span class="pn">=</span> <span class="str">"Open to Intern"</span>
+
+    <span class="kw">def</span> <span class="fn">greet</span><span class="pn">(self):</span>
+        <span class="kw">return</span> <span class="str">"Let's build!"</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <a href="#stats" class="scroll-down" aria-label="Scroll to stats">
+    <i class="fas fa-chevron-down"></i>
+  </a>
+</section>
+
+<!-- ════════════════════════════════════════
+     QUICK STATS
+════════════════════════════════════════ -->
+<section class="stats-strip" id="stats" aria-label="Quick statistics">
+  <div class="stats-container">
+    <div class="stat-item reveal" data-delay="0">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Projects Built</span>
+    </div>
+    <div class="stat-item reveal" data-delay="100">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Certifications</span>
+    </div>
+    <div class="stat-item reveal" data-delay="200">
+      <span class="stat-num">7th</span>
+      <span class="stat-label">Semester BIT</span>
+    </div>
+    <div class="stat-item reveal" data-delay="300">
+      <span class="stat-num">60+</span>
+      <span class="stat-label">Hackathon Participants Led</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FEATURED PROJECTS
+════════════════════════════════════════ -->
+<section class="section" id="featured-projects" aria-label="Featured projects">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Portfolio</span>
+      <h2>Featured <span class="gradient-text">Projects</span></h2>
+      <p>A selection of my best work — from AI-powered systems to IoT prototypes.</p>
+    </div>
+
+    <div class="projects-grid">
+      {% for project in projects %}
+      <div class="project-card reveal" data-delay="{{ forloop.counter0 }}80">
+        <div class="project-top">
+          <div class="project-icon"><i class="fas fa-code-branch"></i></div>
+          <div class="project-links">
+            {% if project.github_url %}
+            <a href="{{ project.github_url }}" target="_blank" rel="noopener" aria-label="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            {% endif %}
+            {% if project.live_url %}
+            <a href="{{ project.live_url }}" target="_blank" rel="noopener" aria-label="Live demo">
+              <i class="fas fa-external-link-alt"></i>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+        <h3>{{ project.title }}</h3>
+        {% if project.subtitle %}<p class="project-subtitle">{{ project.subtitle }}</p>{% endif %}
+        <p class="project-desc">{{ project.description|truncatewords:28 }}</p>
+        <div class="tech-tags">
+          {% for tech in project.tech_list %}
+          <span class="tech-tag">{{ tech }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% empty %}
+      <p class="empty-msg">Projects coming soon…</p>
+      {% endfor %}
+    </div>
+
+    <div class="section-cta reveal">
+      <a href="{% url 'projects' %}" class="btn btn-outline">
+        View All Projects <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     EXPERIENCE & EDUCATION HIGHLIGHTS
+════════════════════════════════════════ -->
+<section class="section section-dark" id="experience-education" aria-label="Experience and Education highlights">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag"><i class="fas fa-history"></i> Background</span>
+      <h2>Experience &amp; <span class="gradient-text">Education</span></h2>
+      <p>Practical software development internship and academic foundation.</p>
+    </div>
+
+    <div class="about-highlights-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:2rem;">
+      <!-- Experience preview card -->
+      {% for exp in experiences|slice:":1" %}
+      <div class="exp-card reveal-left">
+        <div class="exp-card-header">
+          <div class="exp-role-wrap">
+            <span class="exp-badge"><i class="fas fa-briefcase"></i> Practical Internship</span>
+            <h3 class="exp-title" style="font-size:1.25rem;">{{ exp.title }}</h3>
+            {% if exp.organization %}
+            <h4 class="exp-org"><i class="fas fa-building"></i> {{ exp.organization }}</h4>
+            {% endif %}
+          </div>
+          {% if exp.duration %}
+          <span class="exp-meta-pill duration"><i class="fas fa-check-circle"></i> {{ exp.duration }}</span>
+          {% endif %}
+        </div>
+
+        {% if exp.tech_list %}
+        <div class="exp-block">
+          <h5 class="exp-block-label"><i class="fas fa-tools"></i> Technologies</h5>
+          <div class="tech-tags">
+            {% for tech in exp.tech_list|slice:":6" %}
+            <span class="tech-tag">{{ tech }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        {% if exp.responsibilities_list %}
+        <div class="exp-subcard" style="margin-bottom:1rem;">
+          <h5 class="exp-subcard-title"><i class="fas fa-tasks"></i> Key Focus</h5>
+          <ul class="exp-checklist">
+            {% for resp in exp.responsibilities_list|slice:":3" %}
+            <li><i class="fas fa-chevron-right"></i> <span>{{ resp }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <div style="margin-top:1.25rem;">
+          <a href="{% url 'about' %}#experience" class="btn btn-outline btn-sm">
+            Read Full Experience Details <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+
+      <!-- Education preview card -->
+      {% for edu in educations|slice:":1" %}
+      <div class="edu-card edu-card-highlight reveal-right">
+        <div class="edu-card-header">
+          <div>
+            <div class="edu-badge-row">
+              {% if edu.current_semester %}
+              <span class="edu-pill semester-pill"><i class="fas fa-book-reader"></i> Current: {{ edu.current_semester }}</span>
+              {% endif %}
+              <span class="edu-pill year-pill"><i class="fas fa-calendar-alt"></i> {{ edu.start_year }} &ndash; {{ edu.end_year }}</span>
+            </div>
+            <h3 class="edu-degree" style="font-size:1.2rem;">{{ edu.degree }}</h3>
+            {% if edu.field %}
+            <p class="edu-field"><i class="fas fa-laptop-code"></i> {{ edu.field }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="edu-institution-box">
+          <div class="inst-icon"><i class="fas fa-university"></i></div>
+          <div class="inst-info">
+            <strong class="inst-name">{{ edu.institution }}</strong>
+            <span class="inst-location"><i class="fas fa-map-marker-alt"></i> {{ edu.location }}</span>
+          </div>
+        </div>
+
+        <div class="edu-highlights" style="margin-bottom:1.5rem;">
+          <span class="edu-tag"><i class="fas fa-check-circle"></i> 7th Semester Active</span>
+          <span class="edu-tag"><i class="fas fa-check-circle"></i> Software Engineering</span>
+          <span class="edu-tag"><i class="fas fa-check-circle"></i> Web Security</span>
+        </div>
+
+        <a href="{% url 'about' %}#education" class="btn btn-outline btn-sm">
+          View Complete Academic Timeline <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SKILLS SNAPSHOT
+════════════════════════════════════════ -->
+<section class="section section-dark" aria-label="Skills overview">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Tech Stack</span>
+      <h2>Skills &amp; <span class="gradient-text">Technologies</span></h2>
+      <p>From Python to penetration testing — here's my ever-growing toolkit.</p>
+    </div>
+
+    <div class="skills-snapshot">
+      {% for cat in skills %}
+      <div class="skill-group reveal" data-delay="{{ forloop.counter0 }}80">
+        <h4><i class="fas {{ cat.icon|default:'fa-layer-group' }}"></i> {{ cat.name }}</h4>
+        <div class="skill-badges">
+          {% for skill in cat.skills.all %}
+          <span class="skill-badge">{{ skill.name }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="section-cta reveal">
+      <a href="{% url 'skills' %}" class="btn btn-outline">
+        Explore All Skills <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════ -->
+<section class="cta-banner" aria-label="Call to action">
+  <div class="cta-container reveal">
+    <span class="section-tag">Available Now</span>
+    <h2>Looking for an <span class="gradient-text">Internship Opportunity</span></h2>
+    <p>
+      I'm a BIT student eager to apply my Python, Django &amp; cybersecurity
+      knowledge in a real-world environment.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="{% url 'download_cv' %}" class="btn btn-primary btn-lg">
+        <i class="fas fa-download"></i> Download My CV
+      </a>
+      <a href="{% url 'contact' %}" class="btn btn-outline btn-lg">
+        <i class="fas fa-paper-plane"></i> Let's Talk
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* ── Typewriter effect ── */
+const phrases = [
+  "Aspiring Cybersecurity Pro",
+  "Python Developer",
+  "Django Enthusiast",
+  "Ethical Hacking Learner",
+  "BIT Student",
+  "Problem Solver"
+];
+let pi = 0, ci = 0, deleting = false;
+const tw = document.getElementById('typewriter');
+function type() {
+  const word = phrases[pi];
+  if (!deleting) {
+    tw.textContent = word.slice(0, ci + 1);
+    ci++;
+    if (ci === word.length) { deleting = true; setTimeout(type, 2200); return; }
+  } else {
+    tw.textContent = word.slice(0, ci - 1);
+    ci--;
+    if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+  }
+  setTimeout(type, deleting ? 50 : 90);
+}
+type();
+</script>
+{% endblock %}

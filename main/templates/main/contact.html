@@ -1,0 +1,136 @@
+{% extends 'main/base.html' %}
+{% block title %}Contact | Shahil B.K.{% endblock %}
+
+{% block content %}
+
+<!-- Page Hero -->
+<section class="page-hero" aria-label="Contact page header">
+  <div class="page-hero-content reveal">
+    <span class="section-tag">Say Hello</span>
+    <h1>Get in <span class="gradient-text">Touch</span></h1>
+    <p>Have a project idea, internship offer, or just want to chat? I'd love to hear from you.</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section" aria-label="Contact form and info">
+  <div class="section-container">
+    <div class="contact-grid">
+
+      <!-- Left: Info -->
+      <div class="contact-info reveal-left">
+        <span class="section-tag">Reach Out</span>
+        <h2>Let's <span class="gradient-text">Connect</span></h2>
+        <p>
+          I'm currently open to internship opportunities and interesting
+          collaborations. Feel free to reach out through any channel below!
+        </p>
+
+        <div class="contact-info-items">
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:officialsahil0302@gmail.com">officialsahil0302@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <strong>Phone</strong>
+              <a href="tel:+9779848225929">+977-9848225929</a>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <strong>Location</strong>
+              <span>Kathmandu, Nepal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-socials">
+          <a href="https://www.linkedin.com/in/shahil-b-k-21aa09401/" target="_blank" rel="noopener" class="social-btn linkedin">
+            <i class="fab fa-linkedin"></i> LinkedIn
+          </a>
+          <a href="https://github.com/officialsahil0302-code" target="_blank" rel="noopener" class="social-btn github">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="contact-form-wrap reveal-right">
+        <div class="contact-form-card">
+          <h2>Send a <span class="gradient-text">Message</span></h2>
+
+          {% if form.non_field_errors %}
+          <div class="alert alert-error" style="margin-bottom:1.5rem;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>{{ form.non_field_errors|join:", " }}</div>
+          </div>
+          {% endif %}
+
+          <form method="POST" novalidate class="contact-form">
+            {% csrf_token %}
+
+            <!-- Honeypot & Anti-Spam Hidden Fields -->
+            <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;width:0;overflow:hidden;" aria-hidden="true" tabindex="-1">
+              <label for="id_website_hp">Do not fill this field</label>
+              {{ form.website_hp }}
+              {{ form.timestamp }}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.name.id_for_label }}"><i class="fas fa-user" style="font-size:0.8rem;margin-right:4px;"></i> Full Name *</label>
+              {{ form.name }}
+              {% if form.name.errors %}
+              <span class="form-error">
+                <i class="fas fa-exclamation-circle"></i> {{ form.name.errors|join:", " }}
+              </span>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.email.id_for_label }}"><i class="fas fa-envelope" style="font-size:0.8rem;margin-right:4px;"></i> Email Address *</label>
+              {{ form.email }}
+              {% if form.email.errors %}
+              <span class="form-error">
+                <i class="fas fa-exclamation-circle"></i> {{ form.email.errors|join:", " }}
+              </span>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.subject.id_for_label }}"><i class="fas fa-tag" style="font-size:0.8rem;margin-right:4px;"></i> Subject *</label>
+              {{ form.subject }}
+              {% if form.subject.errors %}
+              <span class="form-error">
+                <i class="fas fa-exclamation-circle"></i> {{ form.subject.errors|join:", " }}
+              </span>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="{{ form.message.id_for_label }}"><i class="fas fa-comment-dots" style="font-size:0.8rem;margin-right:4px;"></i> Message *</label>
+              {{ form.message }}
+              {% if form.message.errors %}
+              <span class="form-error">
+                <i class="fas fa-exclamation-circle"></i> {{ form.message.errors|join:", " }}
+              </span>
+              {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

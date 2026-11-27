@@ -1,0 +1,21 @@
+# Core Django Framework
+Django>=5.2.0,<6.0.0
+asgiref>=3.9.0
+sqlparse>=0.5.0
+tzdata>=2025.1
+
+# Production WSGI Application Server
+gunicorn>=21.2.0
+
+# Static File Compression & Serving
+whitenoise>=6.6.0
+
+# Database (PostgreSQL Driver & URL Parsing)
+psycopg2-binary>=2.9.9
+dj-database-url>=2.1.0
+
+# Image & Media File Processing
+pillow>=11.0.0
+
+# CORS Headers (if external API consumers connect)
+django-cors-headers>=4.7.0

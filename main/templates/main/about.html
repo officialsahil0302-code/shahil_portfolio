@@ -1,0 +1,556 @@
+{% extends 'main/base.html' %}
+{% block title %}About Me | Shahil B.K.{% endblock %}
+{% block meta_description %}Learn about Shahil B.K., BIT student at Himalayan WhiteHouse International College, background in Python development, cybersecurity career objectives, education, and technical strengths.{% endblock %}
+
+{% block content %}
+
+<!-- Page Hero -->
+<section class="page-hero" aria-label="About page header">
+  <div class="page-hero-content reveal">
+    <span class="section-tag">Get to Know Me</span>
+    <h1>About <span class="gradient-text">Shahil B.K.</span></h1>
+    <p>Dedicated IT student on a mission to build great things and secure the digital world.</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 1 — PROFESSIONAL INTRODUCTION
+════════════════════════════════════════ -->
+<section class="section" id="intro" aria-label="Professional introduction">
+  <div class="section-container">
+    <div class="about-intro-grid">
+
+      <!-- Left: Profile card -->
+      <div class="about-profile-card reveal-left">
+        {% load static %}
+        <div class="about-photo-frame">
+          {% if profile and profile.profile_image %}
+          <img src="{{ profile.profile_image.url }}" alt="Shahil B.K. — Profile Photo" class="about-profile-img" />
+          {% else %}
+          <img src="{% static 'images/profile.svg' %}" alt="Shahil B.K. — Profile Illustration"
+            class="about-profile-img" />
+          {% endif %}
+          <div class="photo-ring photo-ring-1"></div>
+          <div class="photo-ring photo-ring-2"></div>
+        </div>
+
+        <!-- Quick info card -->
+        <div class="about-quick-info">
+          <div class="quick-info-row">
+            <span class="qi-label"><i class="fas fa-user"></i> Name</span>
+            <span class="qi-val">Shahil B.K.</span>
+          </div>
+          <div class="quick-info-row">
+            <span class="qi-label"><i class="fas fa-graduation-cap"></i> Degree</span>
+            <span class="qi-val">BIT (7th Semester)</span>
+          </div>
+          <div class="quick-info-row">
+            <span class="qi-label"><i class="fas fa-map-marker-alt"></i> Location</span>
+            <span class="qi-val">Kathmandu, Nepal</span>
+          </div>
+          <div class="quick-info-row">
+            <span class="qi-label"><i class="fas fa-envelope"></i> Email</span>
+            <span class="qi-val" style="font-size:0.8rem">
+              <a href="mailto:officialsahil0302@gmail.com">officialsahil0302@gmail.com</a>
+            </span>
+          </div>
+          <div class="quick-info-row">
+            <span class="qi-label"><i class="fas fa-phone"></i> Phone</span>
+            <span class="qi-val"><a href="tel:+9779848225929">+977-984-822-5929</a></span>
+          </div>
+          <div class="quick-info-divider"></div>
+          <!-- Social links -->
+          <div class="quick-socials">
+            <a href="https://www.linkedin.com/in/shahil-b-k-21aa09401/" target="_blank" rel="noopener"
+              class="qs-btn linkedin" title="LinkedIn">
+              <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://github.com/officialsahil0302-code" target="_blank" rel="noopener" class="qs-btn github"
+              title="GitHub">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+          </div>
+          <div style="margin-top:1rem;">
+            <a href="{% url 'download_cv' %}" class="btn btn-primary btn-full">
+              <i class="fas fa-download"></i> Download CV
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Introduction text -->
+      <div class="about-intro-text">
+
+        <!-- 1. Professional Introduction -->
+        <div class="about-block reveal">
+          <h2 class="about-block-title">
+            <span class="about-block-num">01</span>
+            Professional <span class="gradient-text">Introduction</span>
+          </h2>
+          <p>
+            I am <strong>Shahil B.K.</strong>, an enthusiastic and dedicated
+            <strong>Bachelor of Information Technology (BIT)</strong> student
+            at Himalayan WhiteHouse International College, Kathmandu, currently
+            in my 7th semester. I have hands-on internship experience in
+            <strong>Python and Django</strong> web development, and a strong
+            passion for <strong>Cybersecurity and Ethical Hacking</strong>.
+          </p>
+          <p>
+            I believe in building practical solutions that solve real-world
+            problems while following secure development practices. My portfolio
+            reflects projects ranging from AI-driven recruitment systems to IoT
+            prototypes.
+          </p>
+
+          <!-- Highlights strip -->
+          <div class="about-highlights-row">
+            <div class="highlight-pill">
+              <i class="fas fa-shield-alt"></i> Cybersecurity Enthusiast
+            </div>
+            <div class="highlight-pill">
+              <i class="fab fa-python"></i> Python Developer
+            </div>
+            <div class="highlight-pill">
+              <i class="fas fa-server"></i> Django Expert
+            </div>
+            <div class="highlight-pill">
+              <i class="fas fa-users"></i> Event Organizer
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Career Objectives -->
+        <div class="about-block reveal" data-delay="80">
+          <h2 class="about-block-title">
+            <span class="about-block-num">02</span>
+            Career <span class="gradient-text">Objectives</span>
+          </h2>
+          <div class="objectives-list">
+            <div class="objective-item">
+              <div class="obj-icon"><i class="fas fa-crosshairs"></i></div>
+              <div>
+                <strong>Short-Term</strong>
+                <p>Secure a meaningful internship in Python/Django development or cybersecurity to gain practical
+                  industry experience alongside my final semesters.</p>
+              </div>
+            </div>
+            <div class="objective-item">
+              <div class="obj-icon"><i class="fas fa-road"></i></div>
+              <div>
+                <strong>Mid-Term</strong>
+                <p>Earn recognized cybersecurity certifications (CEH, CompTIA Security+) and contribute to open-source
+                  security tooling projects.</p>
+              </div>
+            </div>
+            <div class="objective-item">
+              <div class="obj-icon"><i class="fas fa-flag"></i></div>
+              <div>
+                <strong>Long-Term</strong>
+                <p>Become a professional cybersecurity engineer and full-stack developer, specializing in secure
+                  application design and penetration testing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 2 — EXPERIENCE (Internship & Training)
+════════════════════════════════════════ -->
+<section class="section section-dark" id="experience" aria-label="Experience">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag"><i class="fas fa-briefcase"></i> Work History</span>
+      <h2>Internship &amp; <span class="gradient-text">Experience</span></h2>
+      <p>Practical industry training and hands-on software development experience.</p>
+    </div>
+
+    <div class="timeline-vertical">
+      {% for exp in experiences %}
+      <div class="exp-timeline-item reveal" data-delay="{{ forloop.counter0 }}100">
+        <!-- Node icon -->
+        <div class="timeline-node">
+          <div class="timeline-node-icon active">
+            <i class="fab fa-python"></i>
+          </div>
+          <div class="timeline-node-line"></div>
+        </div>
+
+        <!-- Experience Card -->
+        <div class="exp-card">
+          <div class="exp-card-header">
+            <div class="exp-role-wrap">
+              <span class="exp-badge"><i class="fas fa-certificate"></i> Practical Internship</span>
+              <h3 class="exp-title">{{ exp.title }}</h3>
+              {% if exp.organization %}
+              <h4 class="exp-org"><i class="fas fa-building"></i> {{ exp.organization }}</h4>
+              {% endif %}
+            </div>
+
+            <div class="exp-meta-badges">
+              {% if exp.duration %}
+              <span class="exp-meta-pill duration"><i class="fas fa-check-circle"></i> {{ exp.duration }}</span>
+              {% endif %}
+              {% if exp.location %}
+              <span class="exp-meta-pill location"><i class="fas fa-map-marker-alt"></i> {{ exp.location }}</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Technologies used -->
+          {% if exp.tech_list %}
+          <div class="exp-block">
+            <h5 class="exp-block-label"><i class="fas fa-tools"></i> Technologies Used</h5>
+            <div class="tech-tags">
+              {% for tech in exp.tech_list %}
+              <span class="tech-tag">{{ tech }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="exp-details-grid">
+            <!-- Responsibilities -->
+            {% if exp.responsibilities_list %}
+            <div class="exp-subcard">
+              <h5 class="exp-subcard-title"><i class="fas fa-tasks"></i> Responsibilities</h5>
+              <ul class="exp-checklist">
+                {% for resp in exp.responsibilities_list %}
+                <li><i class="fas fa-chevron-right"></i> <span>{{ resp }}</span></li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+
+            <!-- Skills Developed -->
+            {% if exp.skills_list %}
+            <div class="exp-subcard">
+              <h5 class="exp-subcard-title"><i class="fas fa-layer-group"></i> Skills Developed</h5>
+              <ul class="exp-checklist">
+                {% for skill in exp.skills_list %}
+                <li><i class="fas fa-check"></i> <span>{{ skill }}</span></li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- Key Learning Outcomes -->
+          {% if exp.outcomes_list %}
+          <div class="exp-outcomes-wrap">
+            <h5 class="exp-subcard-title"><i class="fas fa-lightbulb"></i> Key Learning Outcomes</h5>
+            <div class="outcomes-grid">
+              {% for outcome in exp.outcomes_list %}
+              <div class="outcome-box">
+                <i class="fas fa-star"></i>
+                <p>{{ outcome }}</p>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+      {% empty %}
+      <p class="empty-msg" style="text-align:center;">Experience records coming soon…</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 3 — EDUCATION
+════════════════════════════════════════ -->
+<section class="section" id="education" aria-label="Education">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag"><i class="fas fa-graduation-cap"></i> Academic Timeline</span>
+      <h2>Education &amp; <span class="gradient-text">Qualifications</span></h2>
+      <p>My academic foundation from secondary school to university degree.</p>
+    </div>
+
+    <div class="edu-timeline-vertical">
+      {% for edu in educations %}
+      <div class="edu-timeline-item reveal" data-delay="{{ forloop.counter0 }}100">
+        <!-- Node icon -->
+        <div class="timeline-node">
+          <div class="timeline-node-icon {% if 'Bachelor' in edu.degree %}active{% endif %}">
+            <i
+              class="fas {% if 'Bachelor' in edu.degree %}fa-graduation-cap{% elif 'Higher' in edu.degree %}fa-university{% else %}fa-school{% endif %}"></i>
+          </div>
+          <div class="timeline-node-line"></div>
+        </div>
+
+        <!-- Education Card -->
+        <div class="edu-card {% if 'Bachelor' in edu.degree %}edu-card-highlight{% endif %}">
+          <div class="edu-card-header">
+            <div>
+              <div class="edu-badge-row">
+                {% if edu.current_semester %}
+                <span class="edu-pill semester-pill"><i class="fas fa-book-reader"></i> Current: {{ edu.current_semester
+                  }}</span>
+                {% endif %}
+                {% if edu.start_year or edu.end_year %}
+                <span class="edu-pill year-pill">
+                  <i class="fas fa-calendar-alt"></i>
+                  {{ edu.start_year }}{% if edu.start_year and edu.end_year %} &ndash; {% endif %}{{ edu.end_year }}
+                </span>
+                {% endif %}
+              </div>
+              <h3 class="edu-degree">{{ edu.degree }}</h3>
+              {% if edu.field %}
+              <p class="edu-field"><i class="fas fa-laptop-code"></i> {{ edu.field }}</p>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="edu-institution-box">
+            <div class="inst-icon"><i class="fas fa-landmark"></i></div>
+            <div class="inst-info">
+              <strong class="inst-name">{{ edu.institution }}</strong>
+              {% if edu.location %}
+              <span class="inst-location"><i class="fas fa-map-marker-alt"></i> {{ edu.location }}</span>
+              {% endif %}
+            </div>
+          </div>
+
+          {% if 'Bachelor' in edu.degree %}
+          <div class="edu-highlights">
+            <span class="edu-tag"><i class="fas fa-check-circle"></i> 7th Semester</span>
+            <span class="edu-tag"><i class="fas fa-check-circle"></i> Putalisadak, Kathmandu</span>
+            <span class="edu-tag"><i class="fas fa-check-circle"></i> Python &amp; Django Focus</span>
+            <span class="edu-tag"><i class="fas fa-check-circle"></i> Cybersecurity Interest</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 4 — TECHNICAL BACKGROUND
+════════════════════════════════════════ -->
+<section class="section" id="technical" aria-label="Technical background">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Tech Stack</span>
+      <h2>Technical <span class="gradient-text">Background</span></h2>
+      <p>Technologies I've worked with across development and security domains.</p>
+    </div>
+
+    <div class="tech-bg-grid">
+      {% for cat in skill_categories %}
+      <div class="tech-bg-card reveal" data-delay="{{ forloop.counter0 }}70">
+        <div class="tech-bg-header">
+          <div class="skill-icon-wrap">
+            <i class="fas {{ cat.icon|default:'fa-layer-group' }}"></i>
+          </div>
+          <h3>{{ cat.name }}</h3>
+        </div>
+        <div class="tech-bg-tags">
+          {% for skill in cat.skills.all %}
+          <span class="tech-skill-chip">
+            <i class="fas fa-check-circle"></i> {{ skill.name }}
+          </span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 5 — PROFESSIONAL INTERESTS
+════════════════════════════════════════ -->
+<section class="section section-dark" id="interests" aria-label="Professional interests">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Passions</span>
+      <h2>Professional <span class="gradient-text">Interests</span></h2>
+      <p>Areas I'm most excited to learn and work in.</p>
+    </div>
+
+    <div class="interests-grid">
+      <div class="interest-card reveal" data-delay="0">
+        <div class="interest-icon" style="background:rgba(139,92,246,0.12);border-color:rgba(139,92,246,0.25);">
+          <i class="fas fa-shield-halved" style="color:#8B5CF6;"></i>
+        </div>
+        <h3>Cybersecurity &amp; Ethical Hacking</h3>
+        <p>
+          Passionate about penetration testing, vulnerability assessment, and
+          network security. Actively learning attack/defence methodologies and
+          security best practices for web applications.
+        </p>
+        <div class="interest-tags">
+          <span>Pen Testing</span><span>Vulnerability Assessment</span>
+          <span>Network Security</span><span>OWASP</span>
+        </div>
+      </div>
+
+      <div class="interest-card reveal" data-delay="100">
+        <div class="interest-icon" style="background:rgba(6,182,212,0.1);border-color:rgba(6,182,212,0.25);">
+          <i class="fas fa-server" style="color:#06B6D4;"></i>
+        </div>
+        <h3>Secure Web Development</h3>
+        <p>
+          Building robust web applications with Django that follow security-first
+          principles — input validation, CSRF protection, secure authentication,
+          and defence-in-depth strategies.
+        </p>
+        <div class="interest-tags">
+          <span>Django</span><span>REST APIs</span>
+          <span>Secure Auth</span><span>CSRF/XSS Defence</span>
+        </div>
+      </div>
+
+      <div class="interest-card reveal" data-delay="200">
+        <div class="interest-icon" style="background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.2);">
+          <i class="fas fa-brain" style="color:#a78bfa;"></i>
+        </div>
+        <h3>AI &amp; Machine Learning Applications</h3>
+        <p>
+          Interested in applying NLP and ML (TF-IDF, cosine similarity) to real
+          problems — such as the AI Resume Screening system I developed during my
+          studies.
+        </p>
+        <div class="interest-tags">
+          <span>NLP</span><span>TF-IDF</span>
+          <span>Python ML</span><span>Data Analysis</span>
+        </div>
+      </div>
+
+      <div class="interest-card reveal" data-delay="300">
+        <div class="interest-icon" style="background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.2);">
+          <i class="fas fa-microchip" style="color:#34D399;"></i>
+        </div>
+        <h3>IoT &amp; Embedded Systems</h3>
+        <p>
+          Explored Arduino-based prototypes for speed detection and traffic
+          automation. Interested in the intersection of hardware, firmware, and
+          cybersecurity.
+        </p>
+        <div class="interest-tags">
+          <span>Arduino</span><span>Sensors</span>
+          <span>IoT Security</span><span>Prototyping</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 6 — PERSONAL STRENGTHS
+════════════════════════════════════════ -->
+<section class="section" id="strengths" aria-label="Personal strengths">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">What I Bring</span>
+      <h2>Personal <span class="gradient-text">Strengths</span></h2>
+      <p>Qualities that define how I work and collaborate.</p>
+    </div>
+
+    <div class="strengths-grid">
+      <div class="strength-card reveal" data-delay="0">
+        <div class="strength-icon"><i class="fas fa-bolt"></i></div>
+        <h4>Quick Learner</h4>
+        <p>Rapidly adapts to new technologies, tools, and frameworks. Comfortable moving between Python, Java, C, and
+          PHP projects.</p>
+      </div>
+      <div class="strength-card reveal" data-delay="80">
+        <div class="strength-icon"><i class="fas fa-puzzle-piece"></i></div>
+        <h4>Problem Solver</h4>
+        <p>Approaches complex technical challenges with structured analytical thinking and breaks them into manageable
+          solutions.</p>
+      </div>
+      <div class="strength-card reveal" data-delay="160">
+        <div class="strength-icon"><i class="fas fa-users"></i></div>
+        <h4>Leadership &amp; Organization</h4>
+        <p>Led a 3-day hackathon with 60+ participants as Team Organizer and coordinated a Drone Workshop — managing
+          schedules, logistics, and teams.</p>
+      </div>
+      <div class="strength-card reveal" data-delay="240">
+        <div class="strength-icon"><i class="fas fa-eye"></i></div>
+        <h4>Attention to Detail</h4>
+        <p>Security-minded approach means careful review of code, edge cases, and potential vulnerabilities in every
+          project I work on.</p>
+      </div>
+      <div class="strength-card reveal" data-delay="320">
+        <div class="strength-icon"><i class="fas fa-comments"></i></div>
+        <h4>Communication</h4>
+        <p>Fluent in English, Nepali, and Hindi — able to collaborate effectively in diverse professional and academic
+          environments.</p>
+      </div>
+      <div class="strength-card reveal" data-delay="400">
+        <div class="strength-icon"><i class="fas fa-seedling"></i></div>
+        <h4>Growth Mindset</h4>
+        <p>Continuously improving skills through personal projects, certifications, and staying current with
+          cybersecurity and development trends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 7 — LANGUAGES
+════════════════════════════════════════ -->
+<section class="section section-dark" id="languages" aria-label="Languages spoken">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <span class="section-tag">Communication</span>
+      <h2>Languages <span class="gradient-text">Spoken</span></h2>
+      <p>Multilingual communication across professional and personal contexts.</p>
+    </div>
+
+    <div class="languages-grid">
+      {% for lang in languages %}
+      <div class="language-card reveal" data-delay="{{ forloop.counter0 }}80">
+        <div class="lang-icon">
+          {% if lang.name == "English" %}<i class="fas fa-globe"></i>
+          {% elif lang.name == "Nepali" %}<i class="fas fa-mountain"></i>
+          {% elif lang.name == "Hindi" %}<i class="fas fa-comments"></i>
+          {% else %}<i class="fas fa-language"></i>{% endif %}
+        </div>
+        <h3>{{ lang.name }}</h3>
+        <span class="lang-level lang-{{ lang.level|lower }}">{{ lang.level }}</span>
+        <div class="lang-bar-wrap">
+          <div class="lang-bar"
+            style="width:{% if lang.level == 'Native' %}100{% elif lang.level == 'Professional' %}85{% elif lang.level == 'Conversational' %}65{% else %}50{% endif %}%">
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CTA
+════════════════════════════════════════ -->
+<section class="cta-banner" aria-label="Download CV call to action">
+  <div class="cta-container reveal">
+    <span class="section-tag">Ready to Connect</span>
+    <h2>Interested in <span class="gradient-text">Working Together?</span></h2>
+    <p>
+      I'm actively seeking internship opportunities in Python/Django development
+      and cybersecurity. Let's build something great.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="{% url 'download_cv' %}" class="btn btn-primary btn-lg">
+        <i class="fas fa-download"></i> Download CV
+      </a>
+      <a href="{% url 'contact' %}" class="btn btn-outline btn-lg">
+        <i class="fas fa-paper-plane"></i> Get in Touch
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="{% block meta_description %}Shahil B.K. — Aspiring Cybersecurity Professional | Python & Django Developer | BIT Student based in Kathmandu, Nepal.{% endblock %}"/>
+  <meta name="keywords" content="Shahil B.K., Cybersecurity, Python Developer, Django Developer, Ethical Hacking, Web Development, Nepal, BIT Student"/>
+  <meta name="author" content="Shahil B.K."/>
+  <meta name="theme-color" content="#8B5CF6"/>
+  <title>{% block title %}Shahil B.K. | Portfolio{% endblock %}</title>
+
+  <!-- Prevent Theme Flash & Detect System Theme on First Visit -->
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('portfolio_theme');
+        if (saved) {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const initial = prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', initial);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="{{ request.build_absolute_uri }}"/>
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="Shahil B.K. Portfolio"/>
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}"/>
+  <meta property="og:title" content="{% block og_title %}Shahil B.K. | Aspiring Cybersecurity Professional & Python Developer{% endblock %}"/>
+  <meta property="og:description" content="{% block og_description %}Explore projects, technical write-ups, and cybersecurity journey of Shahil B.K.{% endblock %}"/>
+  <meta property="og:url" content="{{ request.build_absolute_uri }}"/>
+  <meta property="og:image" content="{{ SITE_URL }}/static/images/hero_cyber.svg"/>
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="{% block twitter_title %}Shahil B.K. | Portfolio & Security Journey{% endblock %}"/>
+  <meta name="twitter:description" content="{% block twitter_description %}Explore projects, technical articles, and cybersecurity assessments of Shahil B.K.{% endblock %}"/>
+  <meta name="twitter:image" content="{{ SITE_URL }}/static/images/hero_cyber.svg"/>
+
+  <!-- JSON-LD Structured Data Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shahil B.K.",
+    "url": "{{ SITE_URL }}",
+    "jobTitle": "Aspiring Cybersecurity Professional & Python/Django Developer",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Himalayan WhiteHouse International College"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/shahil-b-k-21aa09401/",
+      "https://github.com/officialsahil0302-code"
+    ]
+  }
+  </script>
+
+  <!-- Favicon (SVG inline encoded) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2308080F'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='%238B5CF6' stroke-width='4'/%3E%3Ctext x='50' y='63' font-family='monospace' font-weight='900' font-size='34' text-anchor='middle' fill='url(%23g)'%3ESBK%3C/text%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E"/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     PREMIUM CIRCULAR LOADER
+═══════════════════════════════════ -->
+<div id="pageLoader" class="page-loader" aria-hidden="true">
+  <div class="loader-container">
+    <div class="loader-ring"></div>
+    <div class="loader-brand">
+      <span class="loader-bracket">&lt;</span>SBK<span class="loader-bracket">/&gt;</span>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile nav overlay -->
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- ═══════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="{% url 'home' %}" class="nav-logo" aria-label="Shahil B.K. Home">
+      <span class="logo-bracket">&lt;</span>Shahil<span class="logo-dot">.</span>BK<span class="logo-bracket">/&gt;</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links" role="navigation">
+      <li><a href="{% url 'home' %}"          class="{% if active == 'home' %}active{% endif %}">Home</a></li>
+      <li><a href="{% url 'about' %}"         class="{% if active == 'about' %}active{% endif %}">About</a></li>
+      <li><a href="{% url 'skills' %}"        class="{% if active == 'skills' %}active{% endif %}">Skills</a></li>
+      <li><a href="{% url 'projects' %}"      class="{% if active == 'projects' %}active{% endif %}">Projects</a></li>
+      <li><a href="{% url 'cybersecurity' %}" class="{% if active == 'cybersecurity' %}active{% endif %}"><i class="fas fa-shield-halved" style="font-size:0.8rem;margin-right:2px;color:var(--cyan);"></i> Cyber Journey</a></li>
+      <li><a href="{% url 'blog_list' %}"     class="{% if active == 'blog' %}active{% endif %}"><i class="fas fa-feather-alt" style="font-size:0.8rem;margin-right:2px;color:var(--purple-light);"></i> Blog</a></li>
+      <li><a href="{% url 'certifications' %}"class="{% if active == 'certifications' %}active{% endif %}">Achievements</a></li>
+      <li><a href="{% url 'contact' %}"       class="nav-cta {% if active == 'contact' %}active{% endif %}"><i class="fas fa-paper-plane"></i> Contact</a></li>
+    </ul>
+
+    <div class="nav-controls">
+      <!-- Search Trigger Button -->
+      <button class="nav-icon-btn search-toggle neu-btn" id="searchToggleBtn" title="Search portfolio (Ctrl+K)" aria-label="Open search dialog">
+        <i class="fas fa-search"></i>
+      </button>
+
+      <!-- Theme Switcher Button -->
+      <button class="nav-icon-btn theme-toggle neu-btn" id="themeToggleBtn" role="switch" aria-checked="false" aria-label="Switch between dark and light theme" title="Toggle Light/Dark Theme">
+        <span class="theme-icon-shell"><i class="fas fa-sun" id="themeIcon"></i></span>
+      </button>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger neu-btn" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+     GLOBAL SEARCH MODAL OVERLAY
+     ═══════════════════════════════════ -->
+<div class="search-overlay" id="searchOverlay" style="display:none;" role="dialog" aria-modal="true" aria-label="Global Search">
+  <div class="search-modal-backdrop" id="searchBackdrop"></div>
+  <div class="search-modal-box">
+    <div class="search-modal-header">
+      <span class="search-modal-tag"><i class="fas fa-terminal"></i> RECON_SEARCH_ENGINE</span>
+      <button type="button" class="search-modal-close" id="searchCloseBtn" aria-label="Close search">&times;</button>
+    </div>
+    <form action="{% url 'global_search' %}" method="GET" class="search-modal-form">
+      <i class="fas fa-search search-modal-icon"></i>
+      <input type="text" name="q" id="searchModalInput" placeholder="Search projects, skills, articles, labs, certs..." class="search-modal-input" autocomplete="off">
+      <button type="submit" class="btn btn-primary btn-sm">Search</button>
+    </form>
+    <div class="search-modal-suggestions">
+      <span class="sugg-label">Quick topics:</span>
+      <a href="{% url 'global_search' %}?q=Django" class="sugg-pill">Django</a>
+      <a href="{% url 'global_search' %}?q=Python" class="sugg-pill">Python</a>
+      <a href="{% url 'global_search' %}?q=Security" class="sugg-pill">Security</a>
+      <a href="{% url 'global_search' %}?q=Linux" class="sugg-pill">Linux</a>
+      <a href="{% url 'global_search' %}?q=Wireshark" class="sugg-pill">Wireshark</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     FLASH MESSAGES
+═══════════════════════════════════ -->
+{% if messages %}
+<div class="messages-container" role="alert">
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags }}">
+    <i class="fas fa-check-circle"></i>
+    <span>{{ message }}</span>
+    <button class="alert-close" onclick="this.parentElement.remove()" aria-label="Dismiss">&times;</button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- ═══════════════════════════════════
+     PAGE CONTENT
+═══════════════════════════════════ -->
+<main id="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-container">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="logo-bracket">&lt;</span>Shahil<span class="logo-dot">.</span>BK<span class="logo-bracket">/&gt;</span>
+      </div>
+      <p>BIT Student & Python/Django Developer passionate about Cybersecurity and building real-world web applications.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/shahil-b-k-21aa09401/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://github.com/officialsahil0302-code" target="_blank" rel="noopener" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="mailto:officialsahil0302@gmail.com" aria-label="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <div class="footer-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'skills' %}">Skills</a>
+        <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'cybersecurity' %}">Cyber Journey</a>
+        <a href="{% url 'blog_list' %}">Technical Blog</a>
+        <a href="{% url 'certifications' %}">Achievements</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'global_search' %}"><i class="fas fa-search" style="font-size:0.75rem;"></i> Site Search</a>
+        <a href="/sitemap.xml" target="_blank" rel="noopener"><i class="fas fa-sitemap" style="font-size:0.75rem;"></i> XML Sitemap</a>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-contact-list">
+        <li><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</li>
+        <li><i class="fas fa-envelope"></i> officialsahil0302@gmail.com</li>
+        <li><i class="fas fa-phone"></i> +977-9848225929</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Shahil B.K. &mdash; Built with <span>Django</span> &amp; passion.</p>
+    <span class="footer-badge">
+      <i class="fas fa-shield-alt"></i> Open to Internship
+    </span>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════
+     GLOBAL SCRIPTS
+═══════════════════════════════════ -->
+<script>
+(function () {
+  /* ── Navbar scroll effect ── */
+  const navbar = document.getElementById('navbar');
+  const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 50);
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ── Hamburger menu ── */
+  const btn      = document.getElementById('hamburger');
+  const links    = document.getElementById('nav-links');
+  const overlay  = document.getElementById('nav-overlay');
+
+  function toggleMenu(open) {
+    links.classList.toggle('open', open);
+    btn.classList.toggle('active', open);
+    btn.setAttribute('aria-expanded', String(open));
+    overlay.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  btn.addEventListener('click', () => toggleMenu(!links.classList.contains('open')));
+  overlay.addEventListener('click', () => toggleMenu(false));
+
+  /* Close menu on nav link click */
+  links.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => toggleMenu(false))
+  );
+
+  /* ── Scroll reveal (IntersectionObserver) ── */
+  const opts = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, opts);
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right')
+    .forEach(el => obs.observe(el));
+
+  /* ── Staggered animation delays ── */
+  document.querySelectorAll('[data-delay]').forEach(el => {
+    el.style.transitionDelay = el.dataset.delay + 'ms';
+  });
+
+  /* ── Page Loader Dismissal ── */
+  const pageLoader = document.getElementById('pageLoader');
+  function hideLoader() {
+    if (pageLoader && !pageLoader.classList.contains('loaded')) {
+      pageLoader.classList.add('loaded');
+      setTimeout(() => {
+        if (pageLoader.parentNode) pageLoader.parentNode.removeChild(pageLoader);
+      }, 450);
+    }
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hideLoader();
+  } else {
+    window.addEventListener('load', hideLoader);
+    // Safety fallback: guaranteed to hide within 650ms max
+    setTimeout(hideLoader, 650);
+  }
+
+  /* ── Professional Theme Switcher System ── */
+  const themeBtn = document.getElementById('themeToggleBtn');
+  const themeIcon = document.getElementById('themeIcon');
+  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+  
+  function applyTheme(theme, animateIcon = false) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('portfolio_theme', theme);
+    } catch (e) {}
+
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#08080F');
+    }
+
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-checked', theme === 'light' ? 'true' : 'false');
+      themeBtn.setAttribute('title', theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+    }
+
+    if (themeIcon) {
+      if (animateIcon) {
+        themeIcon.classList.add('rotating');
+        setTimeout(() => themeIcon.classList.remove('rotating'), 400);
+      }
+      if (theme === 'light') {
+        themeIcon.className = 'fas fa-moon' + (animateIcon ? ' rotating' : '');
+      } else {
+        themeIcon.className = 'fas fa-sun' + (animateIcon ? ' rotating' : '');
+      }
+    }
+  }
+
+  // Initialize theme on startup
+  const activeTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(activeTheme, false);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const target = current === 'dark' ? 'light' : 'dark';
+      applyTheme(target, true);
+    });
+    // Keyboard accessibility for theme toggle (Space / Enter handled natively on button)
+  }
+
+  /* ── Form Submit Loading State Feedback ── */
+  document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', function() {
+      if (this.checkValidity && !this.checkValidity()) return;
+      const btn = this.querySelector('button[type="submit"]');
+      if (btn && !btn.disabled) {
+        btn.classList.add('loading');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending Message...';
+        // Safety release after 8 seconds
+        setTimeout(() => {
+          btn.classList.remove('loading');
+          btn.disabled = false;
+        }, 8000);
+      }
+    });
+  });
+
+  /* ── Global Search Modal Overlay ── */
+  const searchOverlay = document.getElementById('searchOverlay');
+  const searchToggleBtn = document.getElementById('searchToggleBtn');
+  const searchCloseBtn = document.getElementById('searchCloseBtn');
+  const searchBackdrop = document.getElementById('searchBackdrop');
+  const searchInput = document.getElementById('searchModalInput');
+
+  function openSearchModal() {
+    if (searchOverlay) {
+      searchOverlay.style.display = 'flex';
+      setTimeout(() => {
+        searchOverlay.classList.add('active');
+        if (searchInput) searchInput.focus();
+      }, 10);
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeSearchModal() {
+    if (searchOverlay) {
+      searchOverlay.classList.remove('active');
+      setTimeout(() => {
+        searchOverlay.style.display = 'none';
+        document.body.style.overflow = '';
+      }, 200);
+    }
+  }
+
+  if (searchToggleBtn) searchToggleBtn.addEventListener('click', openSearchModal);
+  if (searchCloseBtn) searchCloseBtn.addEventListener('click', closeSearchModal);
+  if (searchBackdrop) searchBackdrop.addEventListener('click', closeSearchModal);
+
+  // Keyboard shortcut Ctrl+K or / to open, Esc to close
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      if (searchOverlay && searchOverlay.classList.contains('active')) {
+        closeSearchModal();
+      } else {
+        openSearchModal();
+      }
+    } else if (e.key === 'Escape') {
+      if (searchOverlay && searchOverlay.classList.contains('active')) {
+        closeSearchModal();
+      }
+      if (links && links.classList.contains('open')) {
+        toggleMenu(false);
+      }
+    }
+  });
+})();
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

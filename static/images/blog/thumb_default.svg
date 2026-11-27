@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08080f"/>
+      <stop offset="50%" stop-color="#141426"/>
+      <stop offset="100%" stop-color="#08080f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="225" r="140" fill="#8B5CF6" opacity="0.08" filter="blur(50px)"/>
+  
+  <rect x="250" y="110" width="300" height="200" rx="12" fill="#11111B" stroke="url(#accent)" stroke-width="2"/>
+  <path d="M330 160 L470 160 M330 190 L440 190 M330 220 L400 220 M330 250 L450 250" stroke="#8B5CF6" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  
+  <text x="400" y="360" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="16" font-weight="700" letter-spacing="1" text-anchor="middle">SHAHIL B.K. &mdash; TECHNICAL ARTICLES</text>
+  <text x="400" y="385" fill="#A1A1AA" font-family="'Fira Code', monospace" font-size="12" letter-spacing="1" text-anchor="middle">Python / Django / Cybersecurity / Networking</text>
+</svg>

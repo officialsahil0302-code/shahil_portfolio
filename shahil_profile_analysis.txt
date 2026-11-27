@@ -1,0 +1,248 @@
+================================================================================
+         PROFILE ANALYSIS REPORT — SHAHIL B.K.
+         Generated: 27 November 2026 | Source: shahil_portfolio (Django App)
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. PERSONAL INFORMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Full Name    : Shahil B.K.
+  Title        : BIT Student | Python & Django Developer
+  Location     : Kathmandu, Nepal
+  Phone        : +977-9848225929
+  Email        : officialsahil0302@gmail.com
+  LinkedIn     : https://www.linkedin.com/in/shahil-b-k-21aa09401/
+  GitHub       : https://github.com/
+  Status       : Open to Internship
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. PROFESSIONAL SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Enthusiastic and dedicated IT student seeking an internship opportunity to
+  gain practical industry experience and enhance technical skills. Has hands-on
+  internship experience in Python and Django web development, with a strong
+  interest in Cybersecurity and Ethical Hacking.
+
+  Familiar with programming fundamentals, web application development, and
+  database management. Passionate about network security, penetration testing,
+  vulnerability assessment, and information security. A quick learner with good
+  problem-solving and analytical skills, eager to learn from industry
+  professionals.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. EDUCATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [1] Bachelor of Information Technology (BIT)
+      Field       : Information Technology
+      Institution : Himalayan WhiteHouse International College
+      Location    : Putalisadak, Kathmandu
+      Duration    : 2021 – Expected 2027
+      Current Sem : 7th Semester
+
+  [2] Higher Secondary Education (+2)
+      Institution : School / College
+      Location    : Nepal
+      Status      : Completed
+
+  [3] Secondary Education (SEE)
+      Institution : School
+      Location    : Nepal
+      Status      : Completed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. TECHNICAL SKILLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Programming Languages:
+    • Python
+    • Java
+    • C
+    • JavaScript
+
+  Web Technologies:
+    • HTML
+    • CSS
+    • JavaScript
+    • Django
+
+  Databases:
+    • SQLite
+    • MySQL
+
+  Tools & Concepts:
+    • Git
+    • GitHub
+    • REST APIs
+
+  Security Interests:
+    • Cybersecurity
+    • Ethical Hacking
+    • Penetration Testing
+    • Network Security
+    • Vulnerability Assessment
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. PROJECTS (5 Total)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ★ FEATURED PROJECTS
+
+  [1] AI-Based Resume Screening System
+      Subtitle    : Recruitment Management System
+      Tech Stack  : Django, Python, NLP, TF-IDF
+      Description :
+        Developed a web-based recruitment management system for publishing
+        vacancies, receiving applications, and managing applicant resumes.
+        Implemented PDF resume text extraction and TF-IDF with cosine similarity
+        to compare resumes against job requirements. Displayed similarity
+        percentages, matched/missing skills, and qualification/experience
+        indicators to support recruiters' initial screening. The system provides
+        screening support; the final recruitment decision remains with the recruiter.
+
+  [2] GUNASO-MP (गुनासो अनुगमन, व्यवस्थापन तथा समाधान प्रणाली)
+      Subtitle    : Public Grievance Management System
+      Tech Stack  : PHP, MySQL, HTML, CSS, JavaScript, AJAX
+      Description :
+        Developed a web-based public grievance management system allowing
+        citizens to submit issues and track resolution progress directed toward
+        elected representatives. Used structured MySQL relational persistence and
+        asynchronous client interactions via AJAX.
+
+  [3] Speed Detection & Traffic Challan Automation System
+      Subtitle    : IoT Prototype
+      Tech Stack  : Arduino, Sensors
+      Description :
+        Built an academic IoT prototype exploring vehicle speed detection and
+        automated challan trigger logic using Arduino and sensors.
+
+  ─ OTHER PROJECTS
+
+  [4] Attendance Management System
+      Subtitle    : Academic Project
+      Tech Stack  : Java
+      Description :
+        Developed an academic application for tracking student attendance and
+        managing attendance records.
+
+  [5] Bank Management Systems
+      Subtitle    : Academic Projects (C & C++)
+      Tech Stack  : C, C++
+      Description :
+        Built console banking applications supporting core account operations and
+        file persistence via C file handling and C++ OOP stream file handling.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. CERTIFICATIONS (2 Total)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [1] Python with Django
+      Issuer : codeIT
+      Year   : 2025
+      Mode   : Online
+
+  [2] Python
+      Issuer : codeIT
+      Year   : 2025
+      Mode   : Online
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. ACHIEVEMENTS & ACTIVITIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [1] Sankalpa Hackathon – Team Organizer
+      Led event coordination, scheduling, judging logistics, and team support
+      across a 3-day hackathon with 60 participants organized into 15 teams.
+
+  [2] Drone Workshop – Organizer & Coordinator
+      Coordinated a hands-on workshop covering UAV mechanics, flight hardware,
+      sensors, and live flight demonstrations.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. LANGUAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  • English  — Professional
+  • Nepali   — Native
+  • Hindi    — Conversational
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+9. QUICK STATS SNAPSHOT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Projects             : 5+
+  Certifications       : 2
+  Current Semester     : 7th
+  Hackathon Participants Led : 60+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+10. TECHNICAL PROJECT — PORTFOLIO WEB APP ANALYSIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  This portfolio itself is a Django web application, which demonstrates
+  Shahil's development capabilities. Here is a breakdown of the app:
+
+  Framework       : Django (Python)
+  Database        : SQLite (via Django ORM)
+  Frontend        : HTML5, CSS3, Font Awesome, Vanilla JavaScript
+  Architecture    : MVT (Model-View-Template) Pattern
+
+  Models Defined  :
+    • Profile       — Personal info, summary, social links
+    • Education     — Academic timeline with institution, degree, years
+    • SkillCategory — Grouped skill sets with icons
+    • Skill         — Individual skills linked to categories
+    • Project       — Portfolio projects with tech stack, links, featured flag
+    • Certificate   — Certifications with issuer, year, URL
+    • Achievement   — Activities and achievements with icons
+    • Language      — Spoken languages with proficiency levels
+    • Contact       — Incoming contact form messages
+
+  Pages / Routes  :
+    • Home          — Hero section, quick stats, featured projects, skills snapshot, CTA
+    • About         — Professional summary, contact info, education timeline
+    • Projects      — Full project listing with tech tags
+    • Skills        — Full skill categories with pills
+    • Certifications & Achievements — Cert cards + achievement cards
+    • Contact       — Contact form
+
+  UX Features     :
+    • Typewriter animation (Python Developer / Django Enthusiast / etc.)
+    • Animated avatar rings with initials "SBK"
+    • Scroll-reveal animations on sections
+    • Responsive layout (CSS grid + flexbox)
+    • Code snippet card on the hero section
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+11. STRENGTHS OBSERVED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✔ Full-stack web development using Django (Python back-end, HTML/CSS front-end)
+  ✔ Applied NLP/ML (TF-IDF, cosine similarity) in a real-world recruitment app
+  ✔ Multi-language project experience: Python, Java, C, C++, PHP, JavaScript
+  ✔ IoT/hardware exposure (Arduino-based prototype)
+  ✔ Database experience with both SQLite and MySQL
+  ✔ Strong event leadership (hackathon + drone workshop organizer)
+  ✔ Cybersecurity passion with hands-on learning direction
+  ✔ Trilingual communicator (English, Nepali, Hindi)
+  ✔ Built and maintains a personal portfolio using the same stack he's learning
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+12. AREAS FOR GROWTH / RECOMMENDATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  → Add a real GitHub profile URL (currently set to https://github.com/)
+  → Upload project source code to GitHub for public visibility
+  → Consider adding a live demo URL for the AI Resume Screening System
+  → Pursue a recognized cybersecurity certification (e.g., CompTIA Security+,
+    CEH, or TryHackMe/Hack The Box completion certificates)
+  → Add PostgreSQL to the database skill set (industry standard for Django)
+  → Consider adding Docker/deployment skills (Render, Railway, Vercel, etc.)
+  → LinkedIn profile is active — keep it updated with projects and certs
+  → A downloadable PDF resume button on the portfolio would be a great addition
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+END OF REPORT
+================================================================================
