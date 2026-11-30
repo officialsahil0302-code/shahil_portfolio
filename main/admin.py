@@ -33,7 +33,17 @@ class ResumeAdmin(admin.ModelAdmin):
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ['name', 'title', 'email', 'phone']
+    list_display = ['name', 'title', 'email', 'phone', 'image_preview']
+    readonly_fields = ['image_preview']
+
+    def image_preview(self, obj):
+        if obj.profile_image:
+            return format_html(
+                '<img src="{}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%; border: 2px solid #8B5CF6;" />',
+                obj.profile_image.url
+            )
+        return format_html('<span style="color: #999;">No image</span>')
+    image_preview.short_description = "Photo Preview"
 
 
 @admin.register(Education)
