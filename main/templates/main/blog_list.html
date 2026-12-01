@@ -111,7 +111,7 @@
           <div class="spotlight-footer">
             <div class="blog-author-info">
               <div class="author-avatar"><i class="fas fa-user-shield"></i></div>
-              <span>{{ feat.author.get_full_name|default:feat.author.username|default:"Shahil B.K." }}</span>
+              <span>{% if feat.author %}{{ feat.author.get_full_name|default:feat.author.username }}{% else %}{{ feat.author_name|default:"Shahil B.K." }}{% endif %}</span>
             </div>
             <a href="{% url 'blog_detail' feat.slug %}" class="btn-read-more">
               Read Article <i class="fas fa-arrow-right"></i>
@@ -180,7 +180,7 @@
           <div class="blog-card-footer">
             <div class="blog-card-author">
               <i class="fas fa-user-circle"></i>
-              <span>{{ post.author.get_full_name|default:post.author.username|default:"Shahil B.K." }}</span>
+              <span>{% if post.author %}{{ post.author.get_full_name|default:post.author.username }}{% else %}{{ post.author_name|default:"Shahil B.K." }}{% endif %}</span>
             </div>
             <a href="{% url 'blog_detail' post.slug %}" class="blog-card-link" aria-label="Read {{ post.title }}">
               Read <i class="fas fa-arrow-right"></i>

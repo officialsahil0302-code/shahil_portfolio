@@ -152,11 +152,12 @@ if DATABASE_URL:
     }
 elif os.environ.get("VERCEL"):
     import shutil
+    import tempfile
 
     _seed_db = BASE_DIR / "vercel_seed.sqlite3"
     if not _seed_db.exists():
         _seed_db = BASE_DIR / "db.sqlite3"
-    _tmp_db = Path("/tmp/db.sqlite3")
+    _tmp_db = Path(tempfile.gettempdir()) / "vercel_db.sqlite3"
     if _seed_db.exists() and not _tmp_db.exists():
         shutil.copy2(_seed_db, _tmp_db)
     DATABASES = {
