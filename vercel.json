@@ -5,31 +5,31 @@
       "src": "portfolio/wsgi.py",
       "use": "@vercel/python",
       "config": {
-        "maxLambdaSize": "15mb",
+        "maxLambdaSize": "50mb",
         "runtime": "python3.12"
       }
     },
     {
-      "src": "staticfiles/(.*)",
+      "src": "staticfiles/**",
       "use": "@vercel/static"
     },
     {
-      "src": "media/(.*)",
+      "src": "media/**",
       "use": "@vercel/static"
     }
   ],
   "routes": [
     {
       "src": "/static/(.*)",
-      "dest": "staticfiles/$1"
+      "dest": "/staticfiles/$1"
     },
     {
       "src": "/media/(.*)",
-      "dest": "media/$1"
+      "dest": "/media/$1"
     },
     {
       "src": "/(.*)",
-      "dest": "portfolio/wsgi.py"
+      "dest": "/portfolio/wsgi.py"
     }
   ]
 }
