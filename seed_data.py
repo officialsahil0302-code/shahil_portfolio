@@ -41,7 +41,7 @@ Profile.objects.create(
         "problem-solving and analytical skills, eager to learn from industry professionals."
     )
 )
-print("✅ Profile created")
+print(" Profile created")
 
 # --- Education ---
 edu_data = [
@@ -51,7 +51,7 @@ edu_data = [
 ]
 for e in edu_data:
     Education.objects.create(**e)
-print("✅ Education created")
+print(" Education created")
 
 # --- Experience ---
 Experience.objects.create(
@@ -81,7 +81,7 @@ Experience.objects.create(
     order=1,
     is_current=False
 )
-print("✅ Experience created")
+print(" Experience created")
 
 # --- Skills ---
 skills_data = [
@@ -96,7 +96,7 @@ for cat in skills_data:
     obj = SkillCategory.objects.create(**cat)
     for s in skill_names:
         Skill.objects.create(category=obj, name=s)
-print("✅ Skills created")
+print(" Skills created")
 
 # --- Projects ---
 projects_data = [
@@ -208,7 +208,7 @@ projects_data = [
 ]
 for p in projects_data:
     Project.objects.create(**p)
-print("✅ Projects created")
+print(" Projects created")
 
 # --- Certifications ---
 certs_data = [
@@ -217,7 +217,7 @@ certs_data = [
 ]
 for c in certs_data:
     Certificate.objects.create(**c)
-print("✅ Certifications created")
+print(" Certifications created")
 
 # --- Achievements ---
 achievements_data = [
@@ -236,7 +236,7 @@ achievements_data = [
 ]
 for a in achievements_data:
     Achievement.objects.create(**a)
-print("✅ Achievements created")
+print(" Achievements created")
 
 # --- Languages ---
 languages_data = [
@@ -246,6 +246,6 @@ languages_data = [
 ]
 for l in languages_data:
     Language.objects.create(**l)
-print("✅ Languages created")
+print(" Languages created")
 
-print("\n🎉 All data seeded successfully!")
+print("\n All data seeded successfully!")
